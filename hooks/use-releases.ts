@@ -66,6 +66,7 @@ function sanitizeRelease(r: unknown): Release | null {
 }
 
 function loadReleases(): Release[] {
+  if (typeof window === "undefined") return SEED_RELEASES;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw == null) return SEED_RELEASES;

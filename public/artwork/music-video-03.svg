@@ -1,19 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#180b1a"/>
-      <stop offset="100%" stop-color="#0c040e"/>
+    <linearGradient id="mv3-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D0C19"/>
+      <stop offset="56%" stop-color="#1E1324"/>
+      <stop offset="100%" stop-color="#0B0912"/>
     </linearGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#b5736a"/>
-      <stop offset="100%" stop-color="rgba(181,115,106,0)"/>
+    <radialGradient id="mv3-beacon" cx="0.32" cy="0.38" r="0.35">
+      <stop offset="0%" stop-color="#F6B58B" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#B5656A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D0C19" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mv3-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171022"/>
+      <stop offset="100%" stop-color="#08060E"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <rect x="540" y="240" width="120" height="360" fill="#2a1a1a" rx="8"/>
-  <path d="M600 600 L600 250" stroke="url(#beam)" stroke-width="25" stroke-linecap="round"/>
-  <circle cx="600" cy="220" r="45" fill="#b5736a"/>
-  <circle cx="600" cy="420" r="25" fill="#b5736a" fill-opacity="0.6"/>
-  <path d="M570 190 L630 190" stroke="#cc998c" stroke-width="2"/>
-  <path d="M570 400 L630 400" stroke="#cc998c" stroke-width="2"/>
+
+  <!-- Night Ferry: Nocturnal harbor vessel crossing mist under twin beacon lights -->
+  <rect width="1200" height="800" fill="url(#mv3-sky)"/>
+  <circle cx="385" cy="305" r="320" fill="url(#mv3-beacon)"/>
+
+  <!-- Distant industrial harbor skyline -->
+  <path d="M0 475H150V410H235V475H330V435H410V475H780V420H845V395H895V475H1030V438H1115V475H1200V520H0V475Z" fill="#130E1B"/>
+
+  <!-- Harbor moon & twin ferry light -->
+  <circle cx="385" cy="285" r="56" fill="#F2B89A" fill-opacity="0.85"/>
+  <circle cx="385" cy="285" r="95" stroke="#F2B89A" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Water surface -->
+  <rect x="0" y="510" width="1200" height="290" fill="url(#mv3-water)"/>
+  <line x1="0" y1="510" x2="1200" y2="510" stroke="#B5736A" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Vessel silhouette -->
+  <path d="M430 510L472 465H720L768 510H430Z" fill="#0B0810" stroke="#D98B7C" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="520" y="425" width="145" height="40" fill="#140D1B" stroke="#D98B7C" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="565" y="395" width="46" height="30" fill="#1A1124"/>
+  <!-- Glowing cabin windows -->
+  <g fill="#FFD1A6">
+    <rect x="536" y="438" width="16" height="9" rx="1"/>
+    <rect x="562" y="438" width="16" height="9" rx="1"/>
+    <rect x="588" y="438" width="16" height="9" rx="1"/>
+    <rect x="614" y="438" width="16" height="9" rx="1"/>
+    <circle cx="718" cy="484" r="5" fill="#FFE6C2"/>
+  </g>
+
+  <!-- Sodium reflections on nocturnal ripples -->
+  <g fill="#E39784" fill-opacity="0.42">
+    <rect x="348" y="534" width="76" height="4" rx="2"/>
+    <rect x="360" y="556" width="52" height="4" rx="2" opacity="0.8"/>
+    <rect x="520" y="544" width="180" height="4" rx="2" opacity="0.65"/>
+    <rect x="545" y="572" width="130" height="3" rx="1.5" opacity="0.5"/>
+    <rect x="570" y="602" width="82" height="3" rx="1.5" opacity="0.35"/>
+  </g>
 </svg>

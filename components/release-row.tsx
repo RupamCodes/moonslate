@@ -2,36 +2,52 @@
 
 import { ChevronRight, Pencil } from "lucide-react";
 import { CoverArt } from "./cover-art";
-import { StatusPill, TypeBadge, Readiness, AttentionDot, OverdueBadge } from "./badges";
-import { formatDate, relativeLabel, needsAttention, isOverdue } from "@/lib/helpers";
+import {
+  StatusPill,
+  TypeBadge,
+  Readiness,
+  AttentionDot,
+  OverdueBadge,
+} from "./badges";
+import {
+  formatDate,
+  formatShortDate,
+  relativeLabel,
+  needsAttention,
+  isOverdue,
+  missingDeliverableSummary,
+  slateCode,
+} from "@/lib/helpers";
 import type { Release } from "@/lib/types";
 import { IconButton } from "./primitives";
 
 const DESKTOP_COLS =
-  "sm:grid-cols-[72px_minmax(0,1.4fr)_108px_120px_132px_64px]";
+  "sm:grid-cols-[52px_minmax(0,1.8fr)_110px_118px_122px] lg:grid-cols-[56px_minmax(0,1.6fr)_132px_138px_132px]";
 
 export function ReleaseListHeader() {
   return (
     <div
       aria-hidden
-      className={`hidden border-b border-hairline px-3 pb-2 sm:grid sm:items-center sm:gap-x-4 ${DESKTOP_COLS}`}
+      className="hidden items-center gap-x-3 border-b border-hairline px-3 pb-2 sm:grid sm:grid-cols-[52px_minmax(0,1.8fr)_110px_118px_122px_52px] lg:gap-x-4 lg:grid-cols-[56px_minmax(0,1.6fr)_132px_138px_132px_68px]"
     >
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        Art
+      </span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
         Release
       </span>
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
-        Title
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        Premiere
       </span>
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
-        Date
-      </span>
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
         Readiness
       </span>
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
         Status
       </span>
-      <span aria-hidden className="pr-2" />
+      <span className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        Edit
+      </span>
     </div>
   );
 }
@@ -47,125 +63,108 @@ export function ReleaseRow({
 }) {
   const attention = needsAttention(release);
   const overdue = isOverdue(release);
+  const missingCopy = missingDeliverableSummary(release.checklist);
+  const code = slateCode(release.seed);
 
   return (
-    <li>
-      <div
-        role="button"
-        tabIndex={0}
-        aria-label={`${release.title}, open details`}
-        onClick={() => onOpen(release.id)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onOpen(release.id);
-          }
-        }}
-        className={`group grid cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-x-3 rounded-md border border-transparent px-3 py-2.5 transition-colors hover:bg-surface-2 focus-visible:border-amber/70 focus-visible:bg-surface-2 sm:gap-x-4 ${DESKTOP_COLS}`}
-      >
-        {/* Artwork */}
-        <button
-          type="button"
-          tabIndex={-1}
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpen(release.id);
-          }}
-          className="relative block size-[52px] shrink-0 overflow-hidden rounded-[3px] ring-1 ring-black/50 sm:size-16"
-        >
-          <CoverArt seed={release.seed} type={release.type} title={release.title} className="h-full w-full" />
-        </button>
-
-        {/* Title + type */}
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <h3 className="truncate text-[15px] font-semibold tracking-tight text-paper">
-              {release.title}
-            </h3>
-            <AttentionDot active={attention} />
-          </div>
-          <div className="mt-1 flex items-center gap-2">
-            <TypeBadge type={release.type} />
-            {overdue ? <OverdueBadge /> : null}
-          </div>
-        </div>
-
-        {/* Date — desktop */}
-        <div className="hidden sm:block">
-          <p className="font-mono text-[12px] tabular text-paper-dim">
-            {formatDate(release.date)}
-          </p>
-          <p className="mt-0.5 text-[11px] text-muted">{relativeLabel(release.date)}</p>
-        </div>
-
-        {/* Readiness — desktop */}
-        <div className="hidden sm:block">
-          <Readiness checklist={release.checklist} />
-        </div>
-
-        {/* Status — desktop */}
-        <div className="hidden sm:block">
-          <StatusPill status={release.status} size="sm" />
-        </div>
-
-        {/* Actions — desktop */}
-        <div className="hidden justify-end sm:flex">
-          <IconButton
-            label={`Edit ${release.title}`}
-            icon={Pencil}
-            onClick={(e) => {
-              e.stopPropagation();
-              onEdit(release.id);
-            }}
-            className="opacity-55 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-          />
-        </div>
-
-        {/* Mobile: status + affordance */}
-        <div className="flex items-center gap-2 sm:hidden">
-          <StatusPill status={release.status} size="sm" />
-          <ChevronRight className="size-4 shrink-0 text-faint" />
-        </div>
-      </div>
-    </li>
-  );
-}
-
-export function ReleaseRowMobile({
-  release,
-  onOpen,
-}: {
-  release: Release;
-  onOpen: (id: string) => void;
-}) {
-  const attention = needsAttention(release);
-  const overdue = isOverdue(release);
-  return (
-    <li>
+    <li
+      className={`group flex items-stretch gap-1 rounded-lg border transition-colors ${
+        overdue
+          ? "border-[#eb6e60]/30 bg-surface hover:border-[#eb6e60]/55 hover:bg-surface-2"
+          : "border-hairline bg-surface hover:border-hairline-strong hover:bg-surface-2"
+      }`}
+    >
+      {/* Primary interactive row button — zero nested buttons */}
       <button
         type="button"
         onClick={() => onOpen(release.id)}
         aria-label={`${release.title}, open details`}
-        className="grid w-full cursor-pointer grid-cols-[auto_1fr_auto] items-center gap-3 rounded-md border border-transparent px-2 py-2.5 text-left transition-colors hover:bg-surface-2 focus-visible:border-amber/70 focus-visible:bg-surface-2 active:bg-surface-3"
+        className={`grid min-w-0 flex-1 cursor-pointer grid-cols-[52px_1fr] items-center gap-x-3 rounded-l-lg px-3 py-2.5 text-left sm:gap-x-4 ${DESKTOP_COLS}`}
       >
-        <span className="relative block size-12 shrink-0 overflow-hidden rounded-[3px] ring-1 ring-black/50">
-          <CoverArt seed={release.seed} type={release.type} title={release.title} className="h-full w-full" />
+        {/* Artwork */}
+        <span className="relative block size-[52px] shrink-0 overflow-hidden rounded-md border border-white/10 bg-ink sm:size-14">
+          <CoverArt
+            seed={release.seed}
+            type={release.type}
+            title={release.title}
+            className="h-full w-full transition-transform duration-300 group-hover:scale-[1.04]"
+          />
         </span>
+
+        {/* Title + badges + mobile metadata */}
         <span className="min-w-0">
           <span className="flex items-center gap-2">
-            <span className="truncate text-[14px] font-semibold tracking-tight text-paper">
+            <span className="truncate text-[15px] font-semibold tracking-[-0.01em] text-paper group-hover:text-amber transition-colors">
               {release.title}
             </span>
             <AttentionDot active={attention} />
+            <span className="hidden shrink-0 whitespace-nowrap font-mono text-[10px] tracking-[0.1em] text-faint lg:inline">
+              {code}
+            </span>
           </span>
+
           <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <TypeBadge type={release.type} />
-            <StatusPill status={release.status} size="sm" />
             {overdue ? <OverdueBadge /> : null}
+            {release.status !== "released" && attention && !overdue ? (
+              <span className="hidden font-mono text-[10px] text-amber/90 lg:inline">
+                · {missingCopy}
+              </span>
+            ) : null}
+          </span>
+
+          {/* Mobile-only rich metadata row */}
+          <span className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:hidden">
+            <span
+              className={`font-mono text-[11px] tabular ${
+                overdue ? "text-[#f5978d]" : "text-paper-dim"
+              }`}
+            >
+              {formatShortDate(release.date)} · {relativeLabel(release.date)}
+            </span>
+            <Readiness checklist={release.checklist} compact />
+            <StatusPill status={release.status} size="sm" />
           </span>
         </span>
-        <ChevronRight className="size-4 shrink-0 text-faint" />
+
+        {/* Date — desktop */}
+        <span className="hidden sm:block">
+          <span className="block font-mono text-[12px] tabular text-paper-dim">
+            {formatDate(release.date)}
+          </span>
+          <span
+            className={`mt-0.5 block text-[11px] ${
+              overdue ? "font-medium text-[#f5978d]" : "text-muted"
+            }`}
+          >
+            {relativeLabel(release.date)}
+          </span>
+        </span>
+
+        {/* Readiness — desktop */}
+        <span className="hidden sm:block">
+          <Readiness checklist={release.checklist} />
+        </span>
+
+        {/* Status — desktop */}
+        <span className="hidden sm:block">
+          <StatusPill status={release.status} size="sm" />
+        </span>
       </button>
+
+      {/* Sibling Edit & affordance controls */}
+      <div className="flex shrink-0 items-center pr-2 sm:pr-3">
+        <IconButton
+          label={`Edit ${release.title}`}
+          icon={Pencil}
+          onClick={() => onEdit(release.id)}
+          className="size-11 text-muted hover:text-paper sm:size-9 sm:opacity-65 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+        />
+        <ChevronRight
+          aria-hidden
+          className="hidden size-4 text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-muted sm:block"
+        />
+      </div>
     </li>
   );
 }

@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette */
-  --color-ink: #101010;
-  --color-surface: #181818;
-  --color-surface-2: #1f1f1f;
-  --color-surface-3: #262626;
-  --color-hairline: #2a2a2a;
-  --color-hairline-strong: #3a3a38;
-  --color-paper: #f2efe8;
-  --color-paper-dim: #c6c1b4;
-  --color-muted: #9c978b;
-  --color-faint: #736f66;
-  --color-amber: #d6a34d;
-  --color-amber-deep: #b5863a;
-  --color-amber-soft: #d6a34d;
+  /* Obsidian DI Suite Palette — tuned for WCAG AA contrast on dark surfaces */
+  --color-ink: #0b0c0f;
+  --color-surface: #13151a;
+  --color-surface-2: #1a1d24;
+  --color-surface-3: #222630;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+  --color-paper: #f4f0e8;
+  --color-paper-dim: #cec8ba;
+  --color-muted: #a49e90;
+  --color-faint: #8b867a;
+  --color-amber: #e2ae52;
+  --color-amber-deep: #c8943a;
+  --color-amber-soft: #e2ae52;
+  --color-danger: #eb6e60;
+  --color-success: #8cc27a;
 
-  /* Type */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo,
-    Consolas, "Liberation Mono", monospace;
+  /* Typography — bound to self-hosted next/font variables with crisp fallbacks */
+  --font-sans: var(--font-sans-loaded), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-mono-loaded), ui-monospace, "SF Mono", "Cascadia Code",
+    "Roboto Mono", Menlo, Consolas, monospace;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -43,36 +45,47 @@ body {
 
 body {
   background-color: var(--color-ink);
+  background-image: radial-gradient(
+    ellipse 85% 45% at 50% -10%,
+    rgba(226, 174, 82, 0.06),
+    transparent 65%
+  );
   color: var(--color-paper);
   font-family: var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Focus ring — visible, consistent, high contrast. */
+/* Native date controls render crisp dark icons */
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Suppress native WebKit search cancel button so custom clear control stays singular */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Focus ring — visible, consistent, high contrast */
 :focus-visible {
   outline: 2px solid var(--color-amber);
   outline-offset: 2px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--color-amber) 32%, transparent);
-  color: var(--color-paper);
-}
-
-/* Thin scrollbars to match the production-software aesthetic. */
+/* Thin studio scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-hairline-strong) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
 *::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: var(--color-hairline-strong);
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 99px;
   border: 2px solid var(--color-ink);
 }
@@ -80,7 +93,6 @@ body {
   background: transparent;
 }
 
-/* Reusable utility tokens */
 .mono {
   font-family: var(--font-mono);
   font-feature-settings: "tnum";
@@ -90,7 +102,6 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hairline helpers */
 .hairline-t {
   border-top: 1px solid var(--color-hairline);
 }
@@ -98,19 +109,49 @@ body {
   border-bottom: 1px solid var(--color-hairline);
 }
 
-/* Subtle entrance for the dashboard shell (skipped for reduced motion). */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .rise {
-  animation: rise 0.5s var(--ease-out) both;
+  animation: rise 0.36s var(--ease-out) both;
+}
+
+.slide-in-right {
+  animation: slide-in-right 0.28s var(--ease-out) both;
+}
+
+.toast-in {
+  animation: toast-in 0.24s var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,7 +163,9 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .rise {
+  .rise,
+  .slide-in-right,
+  .toast-in {
     animation: none;
   }
 }

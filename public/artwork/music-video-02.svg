@@ -1,19 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#180b1a"/>
-      <stop offset="100%" stop-color="#0c040e"/>
+    <linearGradient id="mv2-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#190C11"/>
+      <stop offset="56%" stop-color="#35191A"/>
+      <stop offset="100%" stop-color="#12090B"/>
     </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#b5736a"/>
-      <stop offset="100%" stop-color="#b5736a" stop-opacity="0"/>
+    <radialGradient id="mv2-sun" cx="0.5" cy="0.54" r="0.38">
+      <stop offset="0%" stop-color="#FFC196"/>
+      <stop offset="40%" stop-color="#D97A4C" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#190C11" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mv2-beam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFC196" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D97A4C" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <path d="M0 400 Q300 320 600 400 Q900 480 1200 400 L1200 800 L0 800 Z" fill="#2a1a1a"/>
-  <path d="M0 380 Q300 300 600 380 Q900 460 1200 380" stroke="url(#wave)" stroke-width="25" fill="none"/>
-  <circle cx="600" cy="340" r="45" fill="#b5736a"/>
-  <rect x="590" y="340" width="20" height="45" fill="#b5736a"/>
-  <circle cx="570" cy="360" r="12" fill="#cc998c"/>
-  <circle cx="630" cy="360" r="12" fill="#cc998c"/>
+
+  <!-- Meridian: Live-performance stage beams & mirrored desert horizon -->
+  <rect width="1200" height="800" fill="url(#mv2-bg)"/>
+  <circle cx="600" cy="430" r="350" fill="url(#mv2-sun)"/>
+
+  <!-- Stage spotlight geometry -->
+  <polygon points="480,0 720,0 980,500 220,500" fill="url(#mv2-beam)"/>
+
+  <!-- Meridian sun & horizon -->
+  <circle cx="600" cy="430" r="145" fill="#F09C70" fill-opacity="0.92"/>
+  <path d="M295 430A305 305 0 0 1 905 430" stroke="#FFD6BA" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Reflective horizon plane -->
+  <rect x="0" y="500" width="1200" height="300" fill="#140A0D"/>
+  <line x1="0" y1="500" x2="1200" y2="500" stroke="#FFB992" stroke-opacity="0.75" stroke-width="2"/>
+
+  <!-- Horizon reflection bars -->
+  <g fill="#F09C70" fill-opacity="0.45">
+    <rect x="465" y="525" width="270" height="6" rx="3"/>
+    <rect x="495" y="550" width="210" height="5" rx="2.5" opacity="0.75"/>
+    <rect x="525" y="575" width="150" height="4" rx="2" opacity="0.55"/>
+    <rect x="550" y="600" width="100" height="3" rx="1.5" opacity="0.38"/>
+  </g>
+
+  <!-- Central meridian axis line -->
+  <line x1="600" y1="64" x2="600" y2="736" stroke="#FFE1CB" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="10 8"/>
 </svg>

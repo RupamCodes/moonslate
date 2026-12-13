@@ -1,21 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#180b1a"/>
-      <stop offset="100%" stop-color="#0c040e"/>
+    <linearGradient id="mv4-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140912"/>
+      <stop offset="100%" stop-color="#1C1022"/>
     </linearGradient>
-    <radialGradient id="pulse" cx="0.5" cy="0.5" r="0.4">
-      <stop offset="0%" stop-color="#b5736a"/>
-      <stop offset="100%" stop-color="rgba(181,115,106,0)"/>
-    </radialGradient>
+    <linearGradient id="mv4-prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5A69B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#8778C7" stop-opacity="0.3"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="400" r="140" fill="url(#pulse)" opacity="0.4"/>
-  <path d="M600 620 L600 380" stroke="#b5736a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M570 400 L630 400" stroke="#b5736a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M540 430 L660 430" stroke="#b5736a" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="600" cy="340" r="45" fill="#b5736a"/>
-  <circle cx="600" cy="500" r="25" fill="#b5736a" fill-opacity="0.6"/>
-  <path d="M570 360 L630 360" stroke="#cc998c" stroke-width="2"/>
-  <path d="M570 480 L630 480" stroke="#cc998c" stroke-width="2"/>
+  <!-- Prism Strobe -->
+  <rect width="1200" height="800" fill="url(#mv4-bg)"/>
+  <polygon points="0,330 540,390 540,420 0,470" fill="#F2D0B6" fill-opacity="0.22"/>
+  <polygon points="650,395 1200,190 1200,290 650,415" fill="#EE877E" fill-opacity="0.32"/>
+  <polygon points="650,405 1200,370 1200,480 650,425" fill="#B5736A" fill-opacity="0.26"/>
+  <polygon points="650,415 1200,560 1200,660 650,435" fill="#7B82C9" fill-opacity="0.26"/>
+  <polygon points="600,210 755,540 445,540" fill="#180D1B" stroke="url(#mv4-prism)" stroke-width="3"/>
+  <polygon points="600,265 710,505 490,505" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
 </svg>

@@ -1,20 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1e182d"/>
-      <stop offset="100%" stop-color="#120e1f"/>
+    <linearGradient id="st2-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E0D1B"/>
+      <stop offset="50%" stop-color="#191632"/>
+      <stop offset="100%" stop-color="#0B0A14"/>
     </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8a8fb0"/>
-      <stop offset="100%" stop-color="rgba(138,143,176,0)"/>
+    <radialGradient id="st2-nebula" cx="0.48" cy="0.46" r="0.52">
+      <stop offset="0%" stop-color="#8C97E2" stop-opacity="0.44"/>
+      <stop offset="48%" stop-color="#4B4C8A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0E0D1B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="st2-trail1" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A94D8" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#AEB8F5" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF2D6" stop-opacity="0.98"/>
     </linearGradient>
+    <linearGradient id="st2-trail2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#767BB8" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#9BA5E8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#E6EBFF" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="st2-head" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFF8E8"/>
+      <stop offset="35%" stop-color="#C9D2FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#8A94D8" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <path d="M0 480 Q200 400 400 480 Q600 560 800 480 Q1000 400 1200 480 L1200 800 L0 800 Z" fill="#221e35"/>
-  <path d="M0 460 Q200 380 400 460 Q600 540 800 460 Q1000 380 1200 460" stroke="url(#wave)" stroke-width="25" fill="none"/>
-  <circle cx="600" cy="420" r="55" fill="#8a8fb0"/>
-  <rect x="590" y="420" width="20" height="60" fill="#8a8fb0"/>
-  <circle cx="570" cy="445" r="14" fill="#a3afd9"/>
-  <circle cx="630" cy="445" r="14" fill="#a3afd9"/>
-  <circle cx="600" cy="485" r="12" fill="#a3afd9"/>
+
+  <!-- Pale Comets: Sweeping luminous comet arcs over celestial score rings -->
+  <rect width="1200" height="800" fill="url(#st2-bg)"/>
+  <ellipse cx="580" cy="380" rx="540" ry="360" fill="url(#st2-nebula)"/>
+
+  <!-- Celestial orbit ellipses -->
+  <ellipse cx="600" cy="410" rx="520" ry="205" transform="rotate(-14 600 410)" stroke="#9DA7E8" stroke-opacity="0.2" stroke-width="1.2"/>
+  <ellipse cx="600" cy="410" rx="385" ry="145" transform="rotate(-14 600 410)" stroke="#9DA7E8" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="6 10"/>
+  <ellipse cx="600" cy="410" rx="240" ry="90" transform="rotate(-14 600 410)" stroke="#E3C78F" stroke-opacity="0.25" stroke-width="1"/>
+
+  <!-- Starfield & harmonic constellations -->
+  <g fill="#E8ECFF">
+    <circle cx="165" cy="155" r="2" fill-opacity="0.8"/>
+    <circle cx="255" cy="240" r="1.3" fill-opacity="0.5"/>
+    <circle cx="340" cy="112" r="1.8" fill-opacity="0.7"/>
+    <circle cx="525" cy="145" r="1.4" fill-opacity="0.55"/>
+    <circle cx="885" cy="130" r="2.2" fill-opacity="0.85"/>
+    <circle cx="1015" cy="215" r="1.5" fill-opacity="0.6"/>
+    <circle cx="965" cy="595" r="1.8" fill-opacity="0.7"/>
+    <circle cx="245" cy="610" r="1.7" fill-opacity="0.65"/>
+    <circle cx="465" cy="665" r="1.2" fill-opacity="0.45"/>
+    <circle cx="1065" cy="495" r="1.4" fill-opacity="0.55"/>
+  </g>
+
+  <!-- Primary Comet Sweep -->
+  <path d="M135 615C335 495 535 372 765 245" stroke="url(#st2-trail1)" stroke-width="18" stroke-linecap="round" opacity="0.26"/>
+  <path d="M135 615C335 495 535 372 765 245" stroke="url(#st2-trail1)" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="765" cy="245" r="66" fill="url(#st2-head)"/>
+  <circle cx="765" cy="245" r="11" fill="#FFF9EC"/>
+
+  <!-- Secondary Comet Sweep -->
+  <path d="M225 690C415 575 610 470 865 365" stroke="url(#st2-trail2)" stroke-width="12" stroke-linecap="round" opacity="0.22"/>
+  <path d="M225 690C415 575 610 470 865 365" stroke="url(#st2-trail2)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="865" cy="365" r="42" fill="url(#st2-head)"/>
+  <circle cx="865" cy="365" r="7" fill="#EEF2FF"/>
+
+  <!-- Companion micro-comet -->
+  <path d="M180 480C320 412 455 345 585 288" stroke="url(#st2-trail2)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="585" cy="288" r="22" fill="url(#st2-head)"/>
+  <circle cx="585" cy="288" r="4.5" fill="#FFF4D9"/>
+
+  <!-- Crystalline score crosshairs -->
+  <path d="M765 215V275M735 245H795" stroke="#FFF6DF" stroke-opacity="0.45" stroke-width="1.2"/>
 </svg>

@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#180b1a"/>
-      <stop offset="100%" stop-color="#0c040e"/>
+    <linearGradient id="mv6-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B0C14"/>
+      <stop offset="100%" stop-color="#0E070C"/>
     </linearGradient>
-    <radialGradient id="spot" cx="0.6" cy="0.2" r="0.4">
-      <stop offset="0%" stop-color="#b5736a"/>
-      <stop offset="100%" stop-color="rgba(181,115,106,0)"/>
+    <radialGradient id="mv6-halo" cx="0.5" cy="0.45" r="0.45">
+      <stop offset="0%" stop-color="#E58D82" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#1B0C14" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="400" r="140" fill="url(#spot)" opacity="0.4"/>
-  <path d="M600 620 L600 380" stroke="#b5736a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M570 400 L630 400" stroke="#b5736a" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="600" cy="340" r="45" fill="#b5736a"/>
-  <path d="M570 360 L630 360" stroke="#cc998c" stroke-width="2"/>
-  <path d="M570 480 L630 480" stroke="#cc998c" stroke-width="2"/>
-  <path d="M600 520 L600 560" stroke="#b5736a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Velvet Echo -->
+  <rect width="1200" height="800" fill="url(#mv6-bg)"/>
+  <circle cx="600" cy="360" r="340" fill="url(#mv6-halo)"/>
+  <path d="M0 240C260 180 420 330 600 265C780 200 940 320 1200 240" stroke="#EC9B8F" stroke-opacity="0.55" stroke-width="2.5"/>
+  <path d="M0 360C280 290 440 450 600 385C760 320 920 435 1200 355" stroke="#D17870" stroke-opacity="0.75" stroke-width="3"/>
+  <path d="M0 480C280 410 440 570 600 505C760 440 920 555 1200 475" stroke="#B5736A" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="600" cy="360" r="105" stroke="#FFD6CA" stroke-opacity="0.72" stroke-width="2.5"/>
+  <circle cx="600" cy="360" r="45" fill="#F0A597"/>
 </svg>

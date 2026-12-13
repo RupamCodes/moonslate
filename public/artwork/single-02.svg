@@ -1,18 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0c3a3a"/>
-      <stop offset="100%" stop-color="#061e1a"/>
+    <linearGradient id="sg2-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#081C1D"/>
+      <stop offset="65%" stop-color="#0F2D2C"/>
+      <stop offset="100%" stop-color="#061213"/>
     </linearGradient>
-    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#6fa9a3"/>
-      <stop offset="100%" stop-color="rgba(111,169,163,0)"/>
+    <radialGradient id="sg2-warm" cx="0.5" cy="0.55" r="0.42">
+      <stop offset="0%" stop-color="#E8CF96" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#6FA9A3" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#081C1D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sg2-pane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BE2D8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4B8B86" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <path d="M600 620 L480 540 L440 460 L560 420 L520 340 L640 320 L600 240 L560 320 L440 340 L480 420 Z" fill="#2a242c"/>
-  <path d="M600 600 L600 380" stroke="url(#pulse)" stroke-width="20" stroke-linecap="round"/>
-  <circle cx="600" cy="340" r="50" fill="#6fa9a3"/>
-  <circle cx="570" cy="360" r="14" fill="#8fc9bf"/>
-  <circle cx="630" cy="360" r="14" fill="#8fc9bf"/>
+
+  <!-- Glasshouse: Architectural conservatory panes & prismatic refraction -->
+  <rect width="1200" height="800" fill="url(#sg2-bg)"/>
+  <circle cx="600" cy="440" r="360" fill="url(#sg2-warm)"/>
+
+  <!-- Refraction light beams -->
+  <polygon points="600,150 960,800 240,800" fill="#8CD4CB" fill-opacity="0.07"/>
+  <polygon points="600,150 790,800 410,800" fill="#F2D79B" fill-opacity="0.08"/>
+
+  <!-- Conservatory pitched glasshouse silhouette -->
+  <polygon points="600,145 860,330 860,670 340,670 340,330" fill="url(#sg2-pane)" stroke="#92D6CD" stroke-opacity="0.72" stroke-width="2.5"/>
+  <!-- Internal mullions & glass facets -->
+  <g stroke="#92D6CD" stroke-opacity="0.45" stroke-width="1.8">
+    <line x1="600" y1="145" x2="600" y2="670"/>
+    <line x1="470" y1="238" x2="470" y2="670"/>
+    <line x1="730" y1="238" x2="730" y2="670"/>
+    <line x1="340" y1="330" x2="860" y2="330"/>
+    <line x1="340" y1="450" x2="860" y2="450"/>
+    <line x1="340" y1="560" x2="860" y2="560"/>
+  </g>
+  <!-- Diagonal glass highlights -->
+  <polygon points="600,145 730,238 600,450" fill="#CBEFE9" fill-opacity="0.14"/>
+  <polygon points="470,238 600,145 600,330 470,330" fill="#FFFFFF" fill-opacity="0.08"/>
+
+  <!-- Inner glowing botanical core -->
+  <circle cx="600" cy="485" r="54" fill="#EBD094" fill-opacity="0.88"/>
+  <circle cx="600" cy="485" r="92" stroke="#F4DFAD" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Ground horizon -->
+  <line x1="120" y1="670" x2="1080" y2="670" stroke="#7FC1B9" stroke-opacity="0.55" stroke-width="2"/>
 </svg>

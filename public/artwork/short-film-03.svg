@@ -1,20 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1a1225"/>
-      <stop offset="100%" stop-color="#0d0a14"/>
+    <linearGradient id="sf3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1015"/>
+      <stop offset="100%" stop-color="#171412"/>
     </linearGradient>
-    <radialGradient id="spot" cx="0.6" cy="0.2" r="0.4">
-      <stop offset="0%" stop-color="#d6a34d"/>
-      <stop offset="100%" stop-color="rgba(214,163,77,0)"/>
+    <radialGradient id="sf3-core" cx="0.5" cy="0.5" r="0.38">
+      <stop offset="0%" stop-color="#F6C873" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#B87E32" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0E1015" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="sf3-beam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#F3CA7A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F3CA7A" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="320" r="140" fill="url(#spot)" opacity="0.4"/>
-  <path d="M600 620 L480 540 L440 460 L560 420 L520 340 L640 320 L600 240 L560 320 L440 340 L480 420 Z" fill="#2a242c"/>
-  <circle cx="600" cy="290" r="35" fill="#d6a34d"/>
-  <circle cx="570" cy="310" r="12" fill="#e0c085"/>
-  <circle cx="630" cy="310" r="12" fill="#e0c085"/>
-  <path d="M600 580 L580 580" stroke="#d6a34d" stroke-width="2"/>
-  <path d="M600 560 L580 560" stroke="#d6a34d" stroke-width="2"/>
+
+  <!-- The Quiet Engine: Architectural brass turbine & cinematic aperture -->
+  <rect width="1200" height="800" fill="url(#sf3-bg)"/>
+  <polygon points="320,0 880,0 1040,800 160,800" fill="url(#sf3-beam)"/>
+  <circle cx="600" cy="400" r="380" fill="url(#sf3-core)"/>
+
+  <!-- Precision turbine outer housing -->
+  <circle cx="600" cy="400" r="295" fill="#12141A" stroke="#39332A" stroke-width="3"/>
+  <circle cx="600" cy="400" r="255" stroke="#D6A34D" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="14 8"/>
+  <circle cx="600" cy="400" r="210" fill="#0B0C10" stroke="#D6A34D" stroke-opacity="0.65" stroke-width="2"/>
+
+  <!-- Radial turbine blades -->
+  <g stroke="#D6A34D" stroke-opacity="0.5" stroke-width="2">
+    <line x1="600" y1="190" x2="600" y2="275"/>
+    <line x1="600" y1="525" x2="600" y2="610"/>
+    <line x1="390" y1="400" x2="475" y2="400"/>
+    <line x1="725" y1="400" x2="810" y2="400"/>
+    <line x1="452" y1="252" x2="512" y2="312"/>
+    <line x1="688" y1="488" x2="748" y2="548"/>
+    <line x1="748" y1="252" x2="688" y2="312"/>
+    <line x1="512" y1="488" x2="452" y2="548"/>
+  </g>
+
+  <!-- Aperture polygon -->
+  <polygon points="600,268 714,334 714,466 600,532 486,466 486,334" fill="#17181E" stroke="#E5B45D" stroke-width="2"/>
+  <circle cx="600" cy="400" r="82" fill="#0A0B0E" stroke="#F4CB7C" stroke-width="2"/>
+  <circle cx="600" cy="400" r="34" fill="#E9BA66"/>
+  <circle cx="600" cy="400" r="14" fill="#FFF3D6"/>
+
+  <!-- Architectural frame braces -->
+  <path d="M180 120V680M1020 120V680" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5"/>
+  <path d="M180 400H305M895 400H1020" stroke="#D6A34D" stroke-opacity="0.35" stroke-width="1.5"/>
 </svg>
