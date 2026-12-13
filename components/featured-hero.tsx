@@ -3,7 +3,7 @@
 import { ArrowUpRight, CalendarClock, ListChecks } from "lucide-react";
 import { CoverArt } from "./cover-art";
 import { StatusPill, Readiness } from "./badges";
-import { formatDate, relativeLabel, needsAttention, readinessPct } from "@/lib/helpers";
+import { formatDate, relativeLabel, needsAttention } from "@/lib/helpers";
 import type { Release } from "@/lib/types";
 
 export function FeaturedHero({
@@ -14,16 +14,15 @@ export function FeaturedHero({
   onOpen: (id: string) => void;
 }) {
   const attention = needsAttention(release);
-  const pct = readinessPct(release.checklist);
 
   return (
     <section
       aria-label="Next release"
       className="relative overflow-hidden rounded-lg border border-hairline-strong bg-surface"
     >
-      <div className="grid md:grid-cols-[1.35fr_1fr]">
+      <div className="grid md:grid-cols-[1.2fr_1fr]">
         {/* Artwork — short banner on mobile, full panel on desktop */}
-        <div className="relative aspect-[21/10] md:aspect-auto md:min-h-[320px]">
+        <div className="relative aspect-[21/10] md:aspect-auto md:min-h-[220px]">
           <CoverArt
             seed={release.seed}
             type={release.type}
@@ -34,8 +33,8 @@ export function FeaturedHero({
         </div>
 
         {/* Copy */}
-        <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-8 md:gap-8">
-          <div className="flex flex-col gap-3 sm:gap-5">
+        <div className="relative flex flex-col justify-between gap-4 p-4 sm:p-6 md:gap-6">
+          <div className="flex flex-col gap-3 sm:gap-4">
             <div className="flex items-center gap-3">
               <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-amber">
                 Next up
@@ -55,27 +54,23 @@ export function FeaturedHero({
                   <span>{relativeLabel(release.date)}</span>
                 </span>
               </div>
-              <h2 className="text-[26px] font-semibold leading-tight tracking-tight text-paper sm:text-[34px] sm:leading-[1.1]">
+              <h2 className="text-[24px] font-semibold leading-tight tracking-tight text-paper sm:text-[28px] sm:leading-[1.1]">
                 {release.title}
               </h2>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[12px] text-paper-dim">
-                  <ListChecks className="size-3.5" />
-                  Readiness
-                </div>
-                <Readiness checklist={release.checklist} showBar={false} />
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center gap-2.5">
+                <ListChecks className="size-3.5 text-muted" />
+                <Readiness checklist={release.checklist} />
               </div>
-              <Readiness checklist={release.checklist} />
               <span
                 className={`text-[12px] ${
                   attention ? "text-amber" : "text-[#8fbf83]"
                 }`}
               >
                 {attention
-                  ? `${pct}% ready — needs attention before ${relativeLabel(release.date).toLowerCase()}`
+                  ? `Needs attention — release ${relativeLabel(release.date).toLowerCase()}.`
                   : "Fully ready for release"}
               </span>
             </div>
@@ -84,7 +79,7 @@ export function FeaturedHero({
           <button
             type="button"
             onClick={() => onOpen(release.id)}
-            className="group flex items-center justify-between gap-2 rounded-md border border-hairline-strong bg-surface-2 px-4 py-2.5 text-left transition-colors hover:border-amber/50 hover:bg-surface-3 focus-visible:border-amber/70 sm:py-3"
+            className="group flex items-center justify-between gap-2 rounded-md border border-hairline-strong bg-surface-2 px-4 py-2 text-left transition-colors hover:border-amber/50 hover:bg-surface-3 focus-visible:border-amber/70"
           >
             <span className="text-[13px] text-paper transition-colors group-hover:text-amber">
               Open release

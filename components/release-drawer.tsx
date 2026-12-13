@@ -84,7 +84,7 @@ export function ReleaseDrawer({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="rise absolute inset-0 overflow-hidden bg-ink sm:inset-y-0 sm:right-0 sm:top-0 sm:w-[560px] sm:rounded-l-lg sm:border-l sm:border-hairline-strong sm:bg-surface sm:shadow-[-24px_0_48px_-24px_rgba(0,0,0,0.6)] outline-none focus:outline-none focus-visible:outline-none"
+        className="rise absolute inset-0 overflow-hidden bg-ink sm:inset-y-0 sm:right-0 sm:top-0 sm:w-[560px] sm:rounded-l-lg sm:border-l sm:border-hairline-strong sm:bg-surface sm:shadow-[-24px_0_48px_-24px_rgba(0,0,0,0.6)] focus-visible:ring-2 focus-visible:ring-amber/70 focus-visible:ring-offset-2"
       >
         <div className="flex h-full flex-col">
           {/* Header */}
@@ -100,7 +100,7 @@ export function ReleaseDrawer({
 
           {/* Body */}
           <div className="flex-1 overflow-y-auto overscroll-contain">
-            <div className="relative aspect-[16/7] w-full sm:aspect-[21/9]">
+            <div className="relative aspect-[21/10] w-full sm:aspect-[4/3]">
               <CoverArt
                 seed={release.seed}
                 type={release.type}
@@ -109,7 +109,7 @@ export function ReleaseDrawer({
               />
             </div>
 
-            <div className="flex flex-col gap-6 p-5 sm:p-6">
+            <div className="flex flex-col gap-4 p-5 sm:p-6">
               {/* Title + meta */}
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

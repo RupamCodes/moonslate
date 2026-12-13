@@ -35,9 +35,9 @@ export function Header({
             onClick={onReset}
             className="hidden sm:inline-flex"
           />
-          <Button variant="primary" icon={Plus} size="md" onClick={onNew}>
+          <Button variant="primary" icon={Plus} size="md" onClick={onNew} aria-label="New release">
             <span className="hidden sm:inline">New release</span>
-            <span className="sm:hidden">New</span>
+            <span className="sm:hidden">New release</span>
           </Button>
         </div>
       </div>

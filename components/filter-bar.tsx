@@ -69,10 +69,10 @@ export function FilterBar({
   return (
     <section
       aria-label="Filter releases"
-      className="flex flex-col gap-3 rounded-lg border border-hairline-strong bg-surface p-4"
+      className="flex flex-col gap-2.5 rounded-lg border border-hairline-strong bg-surface p-3.5"
     >
       {/* Row 1: view + search */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-2">
           <Segmented
             ariaLabel="Release views"
@@ -85,7 +85,7 @@ export function FilterBar({
             ]}
           />
         </div>
-        <div className="relative sm:w-72">
+        <div className="relative sm:w-64">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input
             type="search"
@@ -94,13 +94,13 @@ export function FilterBar({
             value={filters.query}
             onChange={(e) => onChange({ ...filters, query: e.target.value })}
             placeholder="Search title…"
-            className="h-11 w-full rounded-md border border-hairline-strong bg-surface-2 pl-9 pr-3 text-[14px] text-paper placeholder:text-faint focus:border-amber/70 focus:outline-none"
+            className="h-10 w-full rounded-md border border-hairline-strong bg-surface-2 pl-8.5 pr-3 text-[13px] text-paper placeholder:text-faint focus:border-amber/70 focus:outline-none"
           />
         </div>
       </div>
 
       {/* Row 2: type + status chips */}
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 w-10 shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
             Type
@@ -132,8 +132,8 @@ export function FilterBar({
       </div>
 
       {/* Row 3: result count + reset */}
-      <div className="flex min-h-[44px] items-center justify-between border-t border-hairline-strong pt-3">
-        <span className="font-mono text-[11px] tabular text-muted">
+      <div className="flex min-h-[36px] items-center justify-between border-t border-hairline-strong pt-2.5">
+        <span className="font-mono text-[10px] tabular text-muted">
           {resultCount === totalCount ? (
             <>{resultCount} release{resultCount === 1 ? "" : "s"}</>
           ) : (
@@ -146,14 +146,14 @@ export function FilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-dim transition-colors hover:bg-surface-2 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-paper-dim transition-colors hover:bg-surface-2 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber"
           >
             <SlidersHorizontal className="size-3.5" />
             Clear
             <X className="size-3.5 text-amber" />
           </button>
         ) : (
-          <span className="font-mono text-[11px] text-faint">No filters</span>
+          <span className="font-mono text-[10px] text-faint">No filters</span>
         )}
       </div>
     </section>

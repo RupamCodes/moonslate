@@ -124,12 +124,12 @@ export default function Dashboard() {
     <div className="min-h-full">
       <Header onNew={openNew} onReset={() => resetToSeed()} />
 
-      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 sm:py-6">
         {/* Not-mounted placeholder: keeps the first client render identical to
             the static prerender, avoiding a hydration mismatch on data that
             only exists on the client (localStorage + current Date). */}
         {!mounted ? (
-          <div className="flex min-h-[240px] items-center justify-center rounded-lg border border-hairline-strong bg-surface">
+          <div className="flex min-h-[160px] items-center justify-center rounded-lg border border-hairline-strong bg-surface">
             <span className="mono text-[11px] uppercase tracking-[0.2em] text-faint">
               Loading slate
             </span>
