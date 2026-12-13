@@ -1,10 +1,10 @@
-# MOONSLATE — From Production to Premiere
+# DI Suite — Mastering Release Console
 
-A studio release-management console for an AI film and music studio, built as the capstone creative assessment for **The Moon Devs — Vibe Coder** role (Option 3 — Release Tracker).
+A professional creative production console for release management, built as the capstone creative assessment for **The Moon Devs — Vibe Coder** role (Option 3 — Release Tracker).
 
 ## Purpose
 
-MOONSLATE visualizes and manages the lifecycle of creative works—from early production through final premiere—across short films, music videos, singles, and soundtracks. Every release tracks its premiere date, production stage, five-step deliverable readiness checklist, and production notes in a fast, zero-backend browser workspace.
+This release console visualizes and manages the full creative production pipeline—from early development through final delivery—across short films, music videos, singles, and soundtracks. Each release tracks its project status, readiness milestones, and production notes in a fast, zero-backend browser workspace.
 
 ## Final Design Direction: DI Suite / Mastering Console
 
@@ -94,7 +94,7 @@ All SVG artwork assets are self-hosted vector compositions in `public/artwork/`.
 
 ---
 
-**Live demo (baseline `main`)**: [https://moonslate.vercel.app](https://moonslate.vercel.app)
+**Live demo**: [https://moonslate.vercel.app](https://moonslate.vercel.app)
 
 **Repository**: [github.com/RupamCodes/moonslate](https://github.com/RupamCodes/moonslate)
 
