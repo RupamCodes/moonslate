@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MOONSLATE — From Production to Premiere
 
-## Getting Started
+A fictional AI film and music studio's release management dashboard, built as the capstone creative challenge for The Moon Devs.
 
-First, run the development server:
+## Purpose
+
+MOONSLATE is a release tracker designed to visualize and manage the lifecycle of creative works—from early production through final distribution. It provides a unified view of short films, music videos, singles, and soundtracks, each with their own progress checklists, status tracking, and release dates.
+
+The dashboard surface:
+- **Overview metrics**: counts of upcoming releases, ready items, attention-needed alerts, and released works
+- **Featured release**: highlights the next upcoming item with cover artwork
+- **Release list**: sortable, filterable table of all releases with status badges and checklist progress
+- **Detail view**: expandable drawer for editing, checklist toggles, and notes
+- **Date classification**: Upcoming vs Past tabs, with overdue indication for missed releases
+
+## Core Design Decisions
+
+- **LocalStorage persistence**: All data lives in the browser. No backend, no authentication—changes persist locally and are seeded on first use.
+- **Static SVG artwork**: Deterministic seed-to-artwork mapping ensures each release gets distinct cover artwork from a curated set.
+- **Date-based classification**: Releases are classified as Upcoming (today or later) or Past (before today) by release date, with overdue flags for unreleased items whose dates have passed.
+- **Dark theme with custom CSS variables**: A production-software aesthetic using a monospace UI language, amber accent, and hairline scrollbar styling.
+- **Accessible focus rings**: High-contrast amber focus rings for keyboard navigation.
+
+## Technology Stack
+
+| Layer | Choice |
+|-------|--------|
+| Framework | [Next.js 16.5.1](https://nextjs.org) (App Router, Server Components) |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS 4 with CSS Variables |
+| Icons | Lucide React |
+| Animations | CSS keyframes (prefers-reduced-motion respected) |
+| Persistence | Web Storage API (localStorage) |
+| Hosting | Vercel Hobby |
+
+## Local Installation
 
 ```bash
+git clone https://github.com/RupamCodes/moonslate.git
+cd moonslate
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Startup Flow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. First load: Seed data loads from `lib/seed.ts` (10 fictional releases)
+2. Subsequent loads: Local storage restores any edits made
+3. Reset: "Reset slate" in the header clears local storage and restores seeds
 
-## Learn More
+## Sample Data
 
-To learn more about Next.js, take a look at the following resources:
+The seeded releases span various types (short films, music videos, singles, soundtracks) and statuses (in production, in review, ready, scheduled, released). Dates range from -90 days to +90 days from today, allowing the dashboard to demonstrate:
+- Upcoming vs Past classification
+- Overdue flags (unreleased items with past dates)
+- Checklist progress (artwork, metadata, distribution, etc.)
+- Status color coding
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## LocalStorage Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+moonslate.releases.v1 → JSON array of Release objects
+```
 
-## Deploy on Vercel
+Data schema:
+```typescript
+{
+  id: string;
+  title: string;
+  type: "short-film" | "music-video" | "single" | "soundtrack";
+  status: "in-production" | "in-review" | "ready" | "scheduled" | "released";
+  date: string;  // ISO date, yyyy-mm-dd
+  notes: string;
+  checklist: { final-master: boolean; artwork: boolean; metadata: boolean; distribution: boolean; promotional-assets: boolean };
+  seed: number;  // for deterministic artwork
+  createdAt: string;  // ISO timestamp
+  updatedAt: string;  // ISO timestamp
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## AI Tools Disclosure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project was developed with assistance from [Claude Code](https://claude.ai/code) by Anthropic, used for:
+- Architectural guidance and code organization
+- Component implementation and refactoring
+- Type safety improvements
+- Design system implementation
+
+All creative assets (SVG artwork) are hand-crafted fictional designs. No AI-generated images were used.
+
+---
+
+**Live demo**: [https://moonslate.vercel.app](https://moonslate.vercel.app)
+
+**Repository**: [github.com/RupamCodes/moonslate](https://github.com/RupamCodes/moonslate)
+
+**Built by**: Rupam Dolui (@RupamCodes)
