@@ -42,3 +42,11 @@ next-env.d.ts
 
 # Playwright MCP scratch
 /.playwright-mcp
+
+# Visual testing screenshots
+/screenshots
+
+# Build artifacts
+/.next
+/out
+/build
