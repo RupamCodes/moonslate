@@ -84,6 +84,19 @@ export function Readiness({
   );
 }
 
+/** Explicit flag for unreleased releases whose date has passed. */
+export function OverdueBadge() {
+  return (
+    <span
+      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D97A4C]/40 bg-[#D97A4C]/12 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#D97A4C]"
+      aria-label="Overdue — release date has passed but not yet released"
+    >
+      <span className="size-1.5 rounded-full bg-[#D97A4C]" aria-hidden />
+      Overdue
+    </span>
+  );
+}
+
 export function AttentionDot({
   active,
   icon: Icon = AlertTriangle,

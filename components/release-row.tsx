@@ -2,8 +2,8 @@
 
 import { ChevronRight, Pencil } from "lucide-react";
 import { CoverArt } from "./cover-art";
-import { StatusPill, TypeBadge, Readiness, AttentionDot } from "./badges";
-import { formatDate, relativeLabel, needsAttention } from "@/lib/helpers";
+import { StatusPill, TypeBadge, Readiness, AttentionDot, OverdueBadge } from "./badges";
+import { formatDate, relativeLabel, needsAttention, isOverdue } from "@/lib/helpers";
 import type { Release } from "@/lib/types";
 import { IconButton } from "./primitives";
 
@@ -46,6 +46,7 @@ export function ReleaseRow({
   onEdit: (id: string) => void;
 }) {
   const attention = needsAttention(release);
+  const overdue = isOverdue(release);
 
   return (
     <li>
@@ -85,6 +86,7 @@ export function ReleaseRow({
           </div>
           <div className="mt-1 flex items-center gap-2">
             <TypeBadge type={release.type} />
+            {overdue ? <OverdueBadge /> : null}
           </div>
         </div>
 
@@ -137,6 +139,7 @@ export function ReleaseRowMobile({
   onOpen: (id: string) => void;
 }) {
   const attention = needsAttention(release);
+  const overdue = isOverdue(release);
   return (
     <li>
       <button
@@ -158,6 +161,7 @@ export function ReleaseRowMobile({
           <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <TypeBadge type={release.type} />
             <StatusPill status={release.status} size="sm" />
+            {overdue ? <OverdueBadge /> : null}
           </span>
         </span>
         <ChevronRight className="size-4 shrink-0 text-faint" />

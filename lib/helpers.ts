@@ -78,6 +78,24 @@ export function isUpcomingStatus(s: ReleaseStatus): boolean {
   return s !== "released";
 }
 
+/**
+ * Date-based view classification — the single source of truth shared by the
+ * metrics and the Upcoming/Past filter tabs so their counts always agree:
+ * upcoming = dated today or later, past = dated before today.
+ */
+export function isFutureDated(r: Release): boolean {
+  return r.date >= todayIso();
+}
+
+export function isPastDated(r: Release): boolean {
+  return r.date < todayIso();
+}
+
+/** Unreleased but its date has passed — clearly distinct from merely "past". */
+export function isOverdue(r: Release): boolean {
+  return r.status !== "released" && isPastDated(r);
+}
+
 export function checklistDone(c: ChecklistState): number {
   return CHECKLIST_ORDER.filter((k) => c[k]).length;
 }
@@ -88,20 +106,20 @@ export function readinessPct(c: ChecklistState): number {
 
 export function needsAttention(r: Release): boolean {
   if (r.status === "released") return false;
+  if (isOverdue(r)) return true;
   if (r.status === "in-production") return checklistDone(r.checklist) < 1;
   // in-review / ready / scheduled: flag if less than fully ready
   return readinessPct(r.checklist) < 100;
 }
 
 export function upcomingRelease(releases: Release[]): Release | null {
-  const today = todayIso();
   const candidates = releases.filter((r) => r.status !== "released");
   if (candidates.length === 0) return null;
   // Sort by date ascending; the earliest upcoming that is not in production is the "next" one.
   const sorted = [...candidates].sort(
     (a, b) => parseIso(a.date).getTime() - parseIso(b.date).getTime(),
   );
-  const next = sorted.find((r) => r.date >= today && isUpcomingStatus(r.status));
+  const next = sorted.find((r) => isFutureDated(r));
   return next ?? sorted[0] ?? null;
 }
 
@@ -130,17 +148,18 @@ export interface Metrics {
 }
 
 export function computeMetrics(releases: Release[]): Metrics {
-  const today = todayIso();
   let upcoming = 0;
   let ready = 0;
   let attention = 0;
   let released = 0;
   for (const r of releases) {
+    // Same date-based predicate as the Upcoming tab, so the metric and the
+    // tab can never disagree.
+    if (isFutureDated(r)) upcoming += 1;
     if (r.status === "released") {
       released += 1;
       continue;
     }
-    if (isUpcomingStatus(r.status) && r.date >= today) upcoming += 1;
     if (r.status === "ready") ready += 1;
     if (needsAttention(r)) attention += 1;
   }
