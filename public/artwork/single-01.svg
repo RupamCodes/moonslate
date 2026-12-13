@@ -1,22 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0c3a3a"/>
-      <stop offset="100%" stop-color="#061e1a"/>
+    <linearGradient id="sg1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07191A"/>
+      <stop offset="55%" stop-color="#0D2829"/>
+      <stop offset="100%" stop-color="#051012"/>
     </linearGradient>
-    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="#6fa9a3"/>
-      <stop offset="100%" stop-color="rgba(111,169,163,0)"/>
+    <radialGradient id="sg1-aura" cx="0.5" cy="0.5" r="0.48">
+      <stop offset="0%" stop-color="#9BE2D8" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#4A8E88" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#07191A" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="sg1-arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BCECE4"/>
+      <stop offset="50%" stop-color="#6FA9A3"/>
+      <stop offset="100%" stop-color="#1E4B49"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="400" r="160" fill="url(#halo)" opacity="0.3"/>
-  <circle cx="600" cy="400" r="85" fill="#6fa9a3"/>
-  <path d="M600 470 L600 620" stroke="#6fa9a3" stroke-width="4" stroke-linecap="round"/>
-  <path d="M570 445 L630 445" stroke="#6fa9a3" stroke-width="3" stroke-linecap="round"/>
-  <path d="M540 475 L660 475" stroke="#6fa9a3" stroke-width="3" stroke-linecap="round"/>
-  <polygon points="600,380 570,340 590,340 600,300 610,340 630,340 600,380" fill="#6fa9a3" fill-opacity="0.9"/>
-  <circle cx="600" cy="295" r="28" fill="#8fc9bf"/>
-  <circle cx="570" cy="315" r="10" fill="#8fc9bf"/>
-  <circle cx="630" cy="315" r="10" fill="#8fc9bf"/>
+
+  <!-- Hollow Orbit: Vinyl groove harmonics surrounding a hollow lunar eclipse -->
+  <rect width="1200" height="800" fill="url(#sg1-bg)"/>
+  <circle cx="600" cy="400" r="420" fill="url(#sg1-aura)"/>
+
+  <!-- Fine vinyl / orbital groove rings -->
+  <g stroke="#7FC1B9">
+    <circle cx="600" cy="400" r="320" stroke-opacity="0.18" stroke-width="1.5"/>
+    <circle cx="600" cy="400" r="285" stroke-opacity="0.26" stroke-width="1.5"/>
+    <circle cx="600" cy="400" r="245" stroke-opacity="0.42" stroke-width="2"/>
+    <circle cx="600" cy="400" r="205" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="12 10"/>
+    <circle cx="600" cy="400" r="165" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+
+  <!-- Luminous orbital ring & hollow core -->
+  <circle cx="600" cy="400" r="126" fill="#061314" stroke="url(#sg1-arc)" stroke-width="5"/>
+  <circle cx="628" cy="378" r="88" fill="#0B2223"/>
+  <path d="M500 326A126 126 0 0 1 698 310" stroke="#D9FBF5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Orbiting satellite node -->
+  <ellipse cx="600" cy="400" rx="355" ry="110" transform="rotate(24 600 400)" stroke="#A7E3D9" stroke-opacity="0.5" stroke-width="1.5"/>
+  <circle cx="888" cy="528" r="10" fill="#D5F7F0"/>
+  <circle cx="312" cy="272" r="6" fill="#7FC1B9"/>
 </svg>

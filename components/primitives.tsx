@@ -4,6 +4,7 @@ import {
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
+  type Ref,
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
   useEffect,
@@ -16,13 +17,13 @@ type Variant = "primary" | "subtle" | "ghost" | "danger";
 
 const BTN: Record<Variant, string> = {
   primary:
-    "bg-amber text-[#181408] hover:bg-amber-deep font-medium shadow-[0_1px_0_0_rgba(0,0,0,0.4)]",
+    "bg-amber text-[#151107] hover:bg-[#ebb95e] active:bg-amber-deep font-semibold shadow-[0_1px_0_0_rgba(0,0,0,0.4),inset_0_1px_0_0_rgba(255,255,255,0.22)]",
   subtle:
-    "border border-hairline-strong bg-surface text-paper hover:bg-surface-2",
+    "border border-hairline-strong bg-surface-2 text-paper hover:bg-surface-3 hover:border-white/20",
   ghost:
     "text-paper-dim hover:text-paper hover:bg-surface-2",
   danger:
-    "border border-[#5a3030] bg-[#2a1a1a] text-[#e0a0a0] hover:bg-[#3a2020]",
+    "border border-[#eb6e60]/40 bg-[#eb6e60]/15 text-[#f7aba3] hover:bg-[#eb6e60]/25 hover:text-white",
 };
 
 const SIZE = {
@@ -46,9 +47,9 @@ export function Button({
   return (
     <button
       {...rest}
-      className={`inline-flex items-center justify-center gap-2 rounded-md ${SIZE[size]} ${BTN[variant]} transition-colors disabled:opacity-40 disabled:pointer-events-none select-none ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-md ${SIZE[size]} ${BTN[variant]} transition-all duration-150 disabled:pointer-events-none disabled:opacity-40 select-none ${className}`}
     >
-      {Icon ? <Icon className="size-4" /> : null}
+      {Icon ? <Icon className="size-4 shrink-0" /> : null}
       {children}
     </button>
   );
@@ -70,7 +71,7 @@ export function IconButton({
       {...rest}
       aria-label={label}
       title={label}
-      className={`inline-flex size-8 items-center justify-center rounded-md transition-colors disabled:opacity-40 disabled:pointer-events-none ${BTN[variant]} ${className}`}
+      className={`inline-flex size-9 cursor-pointer items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-40 ${BTN[variant]} ${className}`}
     >
       <Icon className="size-4" />
     </button>
@@ -80,18 +81,30 @@ export function IconButton({
 export function Chip({
   children,
   active = false,
+  dotColor,
+  className = "",
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  active?: boolean;
+  dotColor?: string;
+}) {
   return (
     <button
       {...rest}
       aria-pressed={active}
-      className={`inline-flex h-9 min-w-[56px] items-center justify-center rounded-full border px-3 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+      className={`inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 font-mono text-[11px] tracking-[0.04em] transition-colors ${
         active
           ? "border-amber/70 bg-amber/15 text-amber"
-          : "border-hairline-strong bg-surface text-paper-dim hover:bg-surface-2 hover:text-paper"
-      }`}
+          : "border-hairline-strong bg-surface-2/70 text-paper-dim hover:border-white/25 hover:bg-surface-3 hover:text-paper"
+      } ${className}`}
     >
+      {dotColor ? (
+        <span
+          className="size-1.5 shrink-0 rounded-full"
+          style={{ backgroundColor: dotColor }}
+          aria-hidden
+        />
+      ) : null}
       {children}
     </button>
   );
@@ -101,12 +114,16 @@ export function Field({
   label,
   hint,
   error,
+  errorId,
+  required = false,
   htmlFor,
   children,
 }: {
   label: string;
   hint?: string;
   error?: string;
+  errorId?: string;
+  required?: boolean;
   htmlFor?: string;
   children: ReactNode;
 }) {
@@ -115,15 +132,20 @@ export function Field({
       <div className="flex items-center justify-between">
         <label
           htmlFor={htmlFor}
-          className="text-[11px] font-medium tracking-[0.02em] text-paper-dim"
+          className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted"
         >
           {label}
+          {required ? (
+            <span className="ml-1 text-amber" aria-hidden>
+              *
+            </span>
+          ) : null}
         </label>
-        {hint ? <span className="text-[11px] text-muted">{hint}</span> : null}
+        {hint ? <span className="text-[11px] text-faint">{hint}</span> : null}
       </div>
       {children}
       {error ? (
-        <p className="text-[12px] text-[#eba7a7]" role="alert">
+        <p id={errorId} className="text-[12px] text-[#f49a90]" role="alert">
           {error}
         </p>
       ) : null}
@@ -132,13 +154,16 @@ export function Field({
 }
 
 const inputBase =
-  "w-full rounded-md border border-hairline-strong bg-surface-2 px-3 text-[13px] text-paper placeholder:text-faint focus:border-amber/70 focus:outline-none";
+  "w-full rounded-md border border-hairline-strong bg-surface-2 px-3 text-[13px] text-paper placeholder:text-faint transition-colors focus:border-amber/80 focus:outline-none";
 
 export function TextInput({
   className = "",
+  ref,
   ...rest
-}: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...rest} className={`${inputBase} h-10 ${className}`} />;
+}: InputHTMLAttributes<HTMLInputElement> & {
+  ref?: Ref<HTMLInputElement>;
+}) {
+  return <input ref={ref} {...rest} className={`${inputBase} h-10 ${className}`} />;
 }
 
 export function TextArea({
@@ -148,7 +173,7 @@ export function TextArea({
   return (
     <textarea
       {...rest}
-      className={`${inputBase} min-h-[76px] resize-y py-2 leading-relaxed ${className}`}
+      className={`${inputBase} min-h-[84px] resize-y py-2.5 leading-relaxed ${className}`}
     />
   );
 }
@@ -159,17 +184,12 @@ export function Select({
   ...rest
 }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <div className="relative">
-      <select
-        {...rest}
-        className={`${inputBase} h-10 appearance-none pr-8 ${className}`}
-      >
-        {children}
-      </select>
-      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted">
-        ▾
-      </span>
-    </div>
+    <select
+      {...rest}
+      className={`${inputBase} h-10 cursor-pointer pr-3 ${className}`}
+    >
+      {children}
+    </select>
   );
 }
 
@@ -179,7 +199,7 @@ export function Segmented<T extends string>({
   onChange,
   ariaLabel,
 }: {
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; count?: number }[];
   value: T;
   onChange: (v: T) => void;
   ariaLabel: string;
@@ -188,23 +208,33 @@ export function Segmented<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="inline-flex rounded-md border border-hairline-strong bg-surface p-0.5"
+      className="inline-flex rounded-md border border-hairline-strong bg-ink p-0.5"
     >
       {options.map((o) => {
         const active = o.value === value;
         return (
           <button
             key={o.value}
+            type="button"
             role="tab"
             aria-selected={active}
             onClick={() => onChange(o.value)}
-            className={`h-9 min-w-[64px] rounded-[5px] px-3 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
+            className={`inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-[5px] px-3 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
               active
-                ? "bg-surface-3 text-paper"
+                ? "bg-surface-3 text-paper shadow-sm"
                 : "text-muted hover:text-paper"
             }`}
           >
-            {o.label}
+            <span>{o.label}</span>
+            {typeof o.count === "number" ? (
+              <span
+                className={`tabular text-[10px] ${
+                  active ? "text-amber" : "text-faint"
+                }`}
+              >
+                {o.count}
+              </span>
+            ) : null}
           </button>
         );
       })}
@@ -212,13 +242,46 @@ export function Segmented<T extends string>({
   );
 }
 
+export function trapFocusKeyDown(
+  e: KeyboardEvent,
+  container: HTMLElement | null,
+) {
+  if (e.key !== "Tab" || !container) return;
+  const focusables = Array.from(
+    container.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter(
+    (el) => el.offsetParent !== null || el === document.activeElement,
+  );
+  if (focusables.length === 0) {
+    e.preventDefault();
+    container.focus();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey) {
+    if (active === first || active === container) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else if (active === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 export function Dialog({
   title,
+  subtitle,
   onClose,
   children,
   wide = false,
 }: {
   title: string;
+  subtitle?: string;
   onClose: () => void;
   children: ReactNode;
   wide?: boolean;
@@ -229,43 +292,38 @@ export function Dialog({
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     const node = panelRef.current;
-    node?.focus();
+    // Focus the first interactive element inside the dialog if present, else the panel
+    const firstInput = node?.querySelector<HTMLElement>(
+      "input:not([disabled]), textarea:not([disabled]), select:not([disabled]), button[data-autofocus]",
+    );
+    if (firstInput) {
+      firstInput.focus();
+    } else {
+      node?.focus();
+    }
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
         onClose();
+        return;
       }
-      if (e.key === "Tab" && node) {
-        const focusables = Array.from(
-          node.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-          ),
-        ).filter((el) => !el.hasAttribute("disabled"));
-        if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+      trapFocusKeyDown(e, node);
     };
     document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
       prev?.focus();
     };
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
       <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-black/75 backdrop-blur-xs"
         aria-hidden
         onClick={onClose}
       />
@@ -275,20 +333,25 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={id}
         tabIndex={-1}
-        className={`rise relative w-full ${
-          wide ? "max-w-2xl" : "max-w-lg"
-        } overflow-hidden rounded-lg border border-hairline-strong bg-surface shadow-2xl outline-none focus:outline-none focus-visible:outline-none`}
+        className={`rise relative max-h-[92vh] w-full ${
+          wide ? "max-w-xl" : "max-w-md"
+        } overflow-y-auto rounded-xl border border-hairline-strong bg-surface shadow-[0_24px_80px_-16px_rgba(0,0,0,0.85)] outline-none focus:outline-none focus-visible:outline-none`}
       >
-        <div className="hairline-b flex items-center justify-between px-5 py-4">
-          <h2
-            id={id}
-            className="text-[15px] font-semibold tracking-tight text-paper"
-          >
-            {title}
-          </h2>
-          <IconButton label="Close" icon={X} onClick={onClose} />
+        <div className="hairline-b flex items-center justify-between gap-4 px-5 py-4">
+          <div>
+            <h2
+              id={id}
+              className="text-[16px] font-semibold tracking-tight text-paper"
+            >
+              {title}
+            </h2>
+            {subtitle ? (
+              <p className="mt-0.5 text-[12px] text-muted">{subtitle}</p>
+            ) : null}
+          </div>
+          <IconButton label="Close dialog" icon={X} onClick={onClose} />
         </div>
-        <div className="px-5 py-5">{children}</div>
+        <div className="p-5">{children}</div>
       </div>
     </div>
   );

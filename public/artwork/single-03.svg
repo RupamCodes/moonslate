@@ -1,23 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0c3a3a"/>
-      <stop offset="100%" stop-color="#061e1a"/>
+    <linearGradient id="sg3-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07191C"/>
+      <stop offset="100%" stop-color="#0E2C30"/>
     </linearGradient>
-    <radialGradient id="spot" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#6fa9a3"/>
-      <stop offset="100%" stop-color="rgba(111,169,163,0)"/>
+    <radialGradient id="sg3-moon" cx="0.5" cy="0.34" r="0.4">
+      <stop offset="0%" stop-color="#B9F1E9" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#07191C" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="400" r="140" fill="url(#spot)" opacity="0.45"/>
-  <path d="M600 620 L600 380" stroke="#6fa9a3" stroke-width="4" stroke-linecap="round"/>
-  <path d="M600 400 L620 400 L620 520 L600 520 Z" fill="#6fa9a3" fill-opacity="0.9"/>
-  <path d="M600 400 L580 400 L580 320 L600 320 Z" fill="#6fa9a3" fill-opacity="0.9"/>
-  <circle cx="600" cy="290" r="30" fill="#8fc9bf"/>
-  <circle cx="600" cy="500" r="30" fill="#8fc9bf"/>
-  <circle cx="570" cy="310" r="12" fill="#a3afd9"/>
-  <circle cx="630" cy="310" r="12" fill="#a3afd9"/>
-  <circle cx="570" cy="520" r="12" fill="#a3afd9"/>
-  <circle cx="630" cy="520" r="12" fill="#a3afd9"/>
+  <!-- Tidal Pulse -->
+  <rect width="1200" height="800" fill="url(#sg3-bg)"/>
+  <circle cx="600" cy="275" r="320" fill="url(#sg3-moon)"/>
+  <circle cx="600" cy="275" r="88" fill="#A6E4DB"/>
+  <path d="M0 440Q200 385 400 440T800 440T1200 440V800H0V440Z" fill="#0B2225"/>
+  <path d="M0 440Q200 385 400 440T800 440T1200 440" stroke="#8AD2C8" stroke-width="2.5"/>
+  <path d="M0 530Q200 475 400 530T800 530T1200 530" stroke="#6FA9A3" stroke-opacity="0.7" stroke-width="2"/>
+  <path d="M0 620Q200 565 400 620T800 620T1200 620" stroke="#4D807C" stroke-opacity="0.55" stroke-width="2"/>
 </svg>

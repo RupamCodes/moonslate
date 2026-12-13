@@ -1,22 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1e182d"/>
-      <stop offset="100%" stop-color="#120e1f"/>
+    <linearGradient id="st3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101224"/>
+      <stop offset="100%" stop-color="#1A1935"/>
     </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8a8fb0"/>
-      <stop offset="100%" stop-color="rgba(138,143,176,0)"/>
-    </linearGradient>
+    <radialGradient id="st3-glow" cx="0.5" cy="0.5" r="0.45">
+      <stop offset="0%" stop-color="#9CA6EB" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#101224" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <path d="M600 620 L600 280" stroke="#8a8fb0" stroke-width="5" stroke-linecap="round"/>
-  <path d="M600 280 Q580 320 580 380 L580 540 Q580 600 600 620" fill="none" stroke="#8a8fb0" stroke-width="10"/>
-  <rect x="590" y="300" width="20" height="80" fill="#8a8fb0"/>
-  <circle cx="600" cy="340" r="35" fill="#a3afd9"/>
-  <path d="M570 360 L630 360" stroke="#a3afd9" stroke-width="3"/>
-  <path d="M570 400 L630 400" stroke="#a3afd9" stroke-width="3"/>
-  <circle cx="600" cy="480" r="25" fill="#8a8fb0" fill-opacity="0.6"/>
-  <circle cx="570" cy="500" r="10" fill="#a3afd9"/>
-  <circle cx="630" cy="500" r="10" fill="#a3afd9"/>
+  <!-- Harmonic Grid -->
+  <rect width="1200" height="800" fill="url(#st3-bg)"/>
+  <circle cx="600" cy="400" r="350" fill="url(#st3-glow)"/>
+  <g stroke="#8A8FB0" stroke-opacity="0.2" stroke-width="1.2">
+    <line x1="220" y1="220" x2="980" y2="220"/>
+    <line x1="220" y1="310" x2="980" y2="310"/>
+    <line x1="220" y1="400" x2="980" y2="400"/>
+    <line x1="220" y1="490" x2="980" y2="490"/>
+    <line x1="220" y1="580" x2="980" y2="580"/>
+  </g>
+  <g fill="#9DA7E8">
+    <rect x="280" y="255" width="76" height="290" rx="8" fill-opacity="0.35" stroke="#B7C0F7" stroke-opacity="0.6"/>
+    <rect x="396" y="185" width="76" height="430" rx="8" fill-opacity="0.52" stroke="#B7C0F7" stroke-opacity="0.7"/>
+    <rect x="512" y="220" width="76" height="360" rx="8" fill-opacity="0.72" stroke="#D5DBFF" stroke-opacity="0.85"/>
+    <rect x="628" y="150" width="76" height="500" rx="8" fill-opacity="0.88" stroke="#EDF0FF"/>
+    <rect x="744" y="265" width="76" height="270" rx="8" fill-opacity="0.52" stroke="#B7C0F7" stroke-opacity="0.7"/>
+    <rect x="860" y="315" width="76" height="170" rx="8" fill-opacity="0.35" stroke="#B7C0F7" stroke-opacity="0.6"/>
+  </g>
 </svg>

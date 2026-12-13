@@ -1,19 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1a1225"/>
-      <stop offset="100%" stop-color="#0d0a14"/>
+    <linearGradient id="sf1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090B12"/>
+      <stop offset="55%" stop-color="#131624"/>
+      <stop offset="100%" stop-color="#0B0A0E"/>
     </linearGradient>
-    <linearGradient id="glow" x1="0.5" y1="0.3" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="#d6a34d"/>
-      <stop offset="100%" stop-color="rgba(214,163,77,0)"/>
+    <radialGradient id="sf1-sun" cx="0.62" cy="0.38" r="0.45">
+      <stop offset="0%" stop-color="#F6CE82" stop-opacity="0.9"/>
+      <stop offset="32%" stop-color="#D6A34D" stop-opacity="0.48"/>
+      <stop offset="70%" stop-color="#754D1E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#090B12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sf1-planet" cx="0.38" cy="0.32" r="0.68">
+      <stop offset="0%" stop-color="#282E42"/>
+      <stop offset="65%" stop-color="#111521"/>
+      <stop offset="100%" stop-color="#06080E"/>
+    </radialGradient>
+    <linearGradient id="sf1-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6CE82" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#D6A34D" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#D6A34D" stop-opacity="0.06"/>
     </linearGradient>
+    <pattern id="sf1-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="320" r="140" fill="url(#glow)" opacity="0.45"/>
-  <path d="M600 580 L520 440 L680 440 Z" fill="#d6a34d" opacity="0.9"/>
-  <path d="M600 430 L545 360 L655 360 Z" fill="#b8863d"/>
-  <circle cx="600" cy="310" r="65" fill="#d6a34d"/>
-  <circle cx="570" cy="305" r="18" fill="#e0c085"/>
-  <circle cx="630" cy="305" r="18" fill="#e0c085"/>
+
+  <!-- Lunar Drift: Solo capsule adrift along a sunlit eclipse horizon -->
+  <rect width="1200" height="800" fill="url(#sf1-bg)"/>
+  <rect width="1200" height="800" fill="url(#sf1-grid)"/>
+  <ellipse cx="730" cy="300" rx="520" ry="380" fill="url(#sf1-sun)"/>
+
+  <!-- Starfield -->
+  <g fill="#F4EFE4" fill-opacity="0.65">
+    <circle cx="145" cy="128" r="1.6"/>
+    <circle cx="290" cy="212" r="1.1"/>
+    <circle cx="430" cy="96" r="1.8"/>
+    <circle cx="885" cy="140" r="1.4"/>
+    <circle cx="1040" cy="215" r="2"/>
+    <circle cx="965" cy="98" r="1.2"/>
+    <circle cx="195" cy="490" r="1.3"/>
+    <circle cx="1085" cy="450" r="1.5"/>
+    <circle cx="120" cy="670" r="1.1"/>
+    <circle cx="845" cy="680" r="1.5"/>
+  </g>
+
+  <!-- Large eclipsed moon silhouette -->
+  <circle cx="590" cy="445" r="245" fill="url(#sf1-planet)"/>
+  <path d="M362 356A245 245 0 0 1 804 326A238 238 0 0 0 362 356Z" fill="#F3CA7A" fill-opacity="0.88"/>
+  <circle cx="590" cy="445" r="245" stroke="#D6A34D" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Sweeping orbital trajectory rings -->
+  <ellipse cx="595" cy="420" rx="455" ry="125" transform="rotate(-18 595 420)" stroke="url(#sf1-ring)" stroke-width="2.2"/>
+  <ellipse cx="595" cy="420" rx="370" ry="96" transform="rotate(-18 595 420)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="6 10"/>
+
+  <!-- Solo drifting capsule on the sunlit arc -->
+  <g transform="translate(788 278) rotate(-18)">
+    <rect x="-26" y="-8" width="52" height="16" rx="3" fill="#171B26" stroke="#E9BA66" stroke-width="1.5"/>
+    <rect x="-56" y="-3" width="24" height="6" rx="1" fill="#D6A34D" fill-opacity="0.72"/>
+    <rect x="32" y="-3" width="24" height="6" rx="1" fill="#D6A34D" fill-opacity="0.72"/>
+    <circle cx="0" cy="0" r="3.5" fill="#FBE1A6"/>
+  </g>
+
+  <!-- Anamorphic light streak & subtle telemetry framing -->
+  <rect x="160" y="278" width="880" height="1.5" fill="url(#sf1-ring)" opacity="0.5"/>
+  <path d="M72 96V64H104M1128 96V64H1096M72 704V736H104M1128 704V736H1096" stroke="#D6A34D" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="600" y1="64" x2="600" y2="88" stroke="#D6A34D" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="600" y1="712" x2="600" y2="736" stroke="#D6A34D" stroke-opacity="0.35" stroke-width="1.5"/>
 </svg>

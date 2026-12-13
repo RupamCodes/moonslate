@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0c3a3a"/>
-      <stop offset="100%" stop-color="#061e1a"/>
+    <linearGradient id="sg4-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06171A"/>
+      <stop offset="100%" stop-color="#0C2629"/>
     </linearGradient>
-    <radialGradient id="spot" cx="0.6" cy="0.2" r="0.4">
-      <stop offset="0%" stop-color="#6fa9a3"/>
-      <stop offset="100%" stop-color="rgba(111,169,163,0)"/>
+    <radialGradient id="sg4-glow" cx="0.5" cy="0.52" r="0.45">
+      <stop offset="0%" stop-color="#9BE2D8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#06171A" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="320" r="140" fill="url(#spot)" opacity="0.45"/>
-  <path d="M600 620 L600 380" stroke="#6fa9a3" stroke-width="4" stroke-linecap="round"/>
-  <path d="M600 380 L580 380 L580 540 L620 540 L620 380 L600 380 Z" fill="#6fa9a3" fill-opacity="0.9"/>
-  <path d="M600 340 L580 340 L580 300 L620 300 L620 340 L600 340 Z" fill="#6fa9a3" fill-opacity="0.9"/>
-  <circle cx="600" cy="270" r="28" fill="#8fc9bf"/>
-  <circle cx="600" cy="500" r="28" fill="#8fc9bf"/>
-  <circle cx="570" cy="285" r="10" fill="#a3afd9"/>
-  <circle cx="630" cy="285" r="10" fill="#a3afd9"/>
-  <circle cx="570" cy="515" r="10" fill="#a3afd9"/>
-  <circle cx="630" cy="515" r="10" fill="#a3afd9"/>
+  <!-- Submerged Bell -->
+  <rect width="1200" height="800" fill="url(#sg4-bg)"/>
+  <circle cx="600" cy="420" r="340" fill="url(#sg4-glow)"/>
+  <g stroke="#7FC1B9">
+    <circle cx="600" cy="440" r="110" stroke-opacity="0.65" stroke-width="2"/>
+    <circle cx="600" cy="440" r="185" stroke-opacity="0.42" stroke-width="1.5"/>
+    <circle cx="600" cy="440" r="265" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="10 10"/>
+  </g>
+  <line x1="600" y1="0" x2="600" y2="335" stroke="#A6E4DB" stroke-width="2.5"/>
+  <path d="M515 475C515 390 545 335 600 335C655 335 685 390 685 475H515Z" fill="#123236" stroke="#9BE2D8" stroke-width="2.5"/>
+  <circle cx="600" cy="495" r="18" fill="#D5F7F0"/>
 </svg>

@@ -1,6 +1,11 @@
-import { Check, AlertTriangle, type LucideIcon } from "lucide-react";
+import { Check, AlertTriangle, Clock } from "lucide-react";
 import { STATUS_META, TYPE_META } from "@/lib/meta";
-import type { ChecklistState, ReleaseStatus, ReleaseType } from "@/lib/types";
+import {
+  CHECKLIST_ORDER,
+  type ChecklistState,
+  type ReleaseStatus,
+  type ReleaseType,
+} from "@/lib/types";
 import { readinessPct } from "@/lib/helpers";
 
 export function StatusPill({
@@ -13,12 +18,12 @@ export function StatusPill({
   const meta = STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border font-mono uppercase tracking-[0.12em] ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border font-mono uppercase tracking-[0.09em] ${
         size === "sm" ? "px-2 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]"
       }`}
       style={{
         color: meta.color,
-        borderColor: `color-mix(in srgb, ${meta.color} 40%, transparent)`,
+        borderColor: `color-mix(in srgb, ${meta.color} 38%, transparent)`,
         background: `color-mix(in srgb, ${meta.color} 12%, transparent)`,
       }}
     >
@@ -36,7 +41,7 @@ export function TypeBadge({ type }: { type: ReleaseType }) {
   const meta = TYPE_META[type];
   return (
     <span
-      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"
+      className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.11em] text-paper-dim"
       title={meta.label}
     >
       <span
@@ -52,32 +57,48 @@ export function TypeBadge({ type }: { type: ReleaseType }) {
 export function Readiness({
   checklist,
   showBar = true,
+  compact = false,
 }: {
   checklist: ChecklistState;
   showBar?: boolean;
+  compact?: boolean;
 }) {
   const pct = readinessPct(checklist);
   const full = pct === 100;
+  const fillColor = full
+    ? "bg-success"
+    : pct >= 60
+      ? "bg-amber"
+      : "bg-paper-dim/75";
+
   return (
-    <div className="flex items-center gap-2.5">
-      {showBar && (
+    <div className="flex items-center gap-2">
+      {showBar ? (
         <div
           role="progressbar"
           aria-valuenow={pct}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label={`Readiness ${pct} percent`}
-          className="h-1.5 w-20 overflow-hidden rounded-full bg-surface-3 sm:w-24"
+          className={`grid grid-cols-5 gap-0.5 ${
+            compact ? "w-14" : "w-20 sm:w-24"
+          }`}
         >
-          <div
-            className={`h-full rounded-full transition-[width] duration-500 ease-out ${
-              full ? "bg-[#86B073]" : pct >= 60 ? "bg-amber" : "bg-paper-dim"
-            }`}
-            style={{ width: `${pct}%` }}
-          />
+          {CHECKLIST_ORDER.map((key) => (
+            <span
+              key={key}
+              className={`h-1.5 rounded-[1.5px] transition-colors duration-300 ${
+                checklist[key] ? fillColor : "bg-surface-3"
+              }`}
+            />
+          ))}
         </div>
-      )}
-      <span className="mono text-[11px] tabular text-paper-dim">
+      ) : null}
+      <span
+        className={`mono text-[11px] tabular ${
+          full ? "text-success" : "text-paper-dim"
+        }`}
+      >
         {pct}%
       </span>
     </div>
@@ -88,30 +109,34 @@ export function Readiness({
 export function OverdueBadge() {
   return (
     <span
-      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D97A4C]/40 bg-[#D97A4C]/12 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#D97A4C]"
+      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#eb6e60]/45 bg-[#eb6e60]/15 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-[#f5978d]"
       aria-label="Overdue — release date has passed but not yet released"
     >
-      <span className="size-1.5 rounded-full bg-[#D97A4C]" aria-hidden />
+      <Clock className="size-2.5" aria-hidden />
       Overdue
     </span>
   );
 }
 
-export function AttentionDot({
-  active,
-  icon: Icon = AlertTriangle,
-}: {
-  active: boolean;
-  icon?: LucideIcon;
-}) {
+export function AttentionDot({ active }: { active: boolean }) {
   if (!active) {
     return (
-      <Check className="size-3.5 text-[#86B073]" aria-label="On track" />
+      <span
+        title="On track"
+        aria-label="On track"
+        className="inline-flex shrink-0 text-success"
+      >
+        <Check className="size-3.5" aria-hidden />
+      </span>
     );
   }
   return (
-    <span title="Needs attention" aria-label="Needs attention">
-      <Icon className="size-3.5 text-amber" />
+    <span
+      title="Needs attention"
+      aria-label="Needs attention"
+      className="inline-flex shrink-0 text-amber"
+    >
+      <AlertTriangle className="size-3.5" aria-hidden />
     </span>
   );
 }

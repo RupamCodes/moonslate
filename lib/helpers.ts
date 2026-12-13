@@ -1,11 +1,12 @@
 import {
   CHECKLIST_ORDER,
   RELEASE_STATUS_ORDER,
+  type ChecklistKey,
   type ChecklistState,
   type Release,
   type ReleaseStatus,
 } from "./types";
-import { STATUS_META } from "./meta";
+import { CHECKLIST_META, STATUS_META } from "./meta";
 
 /** Deterministic PRNG (mulberry32). */
 export function mulberry32(seed: number): () => number {
@@ -50,6 +51,14 @@ export function formatDate(iso: string): string {
   }).format(d);
 }
 
+export function formatShortDate(iso: string): string {
+  const d = parseIso(iso);
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+  }).format(d);
+}
+
 export function relativeLabel(iso: string): string {
   const today = parseIso(todayIso());
   const target = parseIso(iso);
@@ -61,12 +70,13 @@ export function relativeLabel(iso: string): string {
   if (diff === -1) return "Yesterday";
 
   if (diff > 0) {
-    const weeks = Math.round(diff / 7);
-    return weeks >= 1 ? `In ${diff} days` : "In a few days";
+    return `In ${diff} days`;
   }
 
   const past = -diff;
-  if (past < 7) return `${past} days ago`;
+  if (past < 14) return `${past} days ago`;
+  const weeks = Math.round(past / 7);
+  if (past < 45) return `${weeks} wk ago`;
   const months = Math.round(past / 30);
   if (months < 12) return `${months} mo ago`;
   const years = Math.round(past / 365);
@@ -100,6 +110,20 @@ export function checklistDone(c: ChecklistState): number {
   return CHECKLIST_ORDER.filter((k) => c[k]).length;
 }
 
+export function missingChecklistItems(c: ChecklistState): ChecklistKey[] {
+  return CHECKLIST_ORDER.filter((k) => !c[k]);
+}
+
+export function missingDeliverableSummary(c: ChecklistState): string {
+  const missing = missingChecklistItems(c);
+  if (missing.length === 0) return "All deliverables cleared";
+  if (missing.length === 1) return `Missing ${CHECKLIST_META[missing[0]].toLowerCase()}`;
+  if (missing.length === 2) {
+    return `Missing ${CHECKLIST_META[missing[0]].toLowerCase()} & ${CHECKLIST_META[missing[1]].toLowerCase()}`;
+  }
+  return `${missing.length} deliverables pending`;
+}
+
 export function readinessPct(c: ChecklistState): number {
   return Math.round((checklistDone(c) / CHECKLIST_ORDER.length) * 100);
 }
@@ -115,7 +139,6 @@ export function needsAttention(r: Release): boolean {
 export function upcomingRelease(releases: Release[]): Release | null {
   const candidates = releases.filter((r) => r.status !== "released");
   if (candidates.length === 0) return null;
-  // Sort by date ascending; the earliest upcoming that is not in production is the "next" one.
   const sorted = [...candidates].sort(
     (a, b) => parseIso(a.date).getTime() - parseIso(b.date).getTime(),
   );
@@ -140,30 +163,70 @@ export function sortedReleases(releases: Release[]): Release[] {
   });
 }
 
+export function slateCode(seed: number): string {
+  const hex = Math.abs(Math.floor(seed))
+    .toString(16)
+    .toUpperCase()
+    .padStart(4, "0")
+    .slice(-4);
+  return `SL-${hex}`;
+}
+
 export interface Metrics {
+  total: number;
   upcoming: number;
+  past: number;
   ready: number;
   attention: number;
+  overdue: number;
+  missingDeliverables: number;
   released: number;
+  byStatus: Record<ReleaseStatus, number>;
 }
 
 export function computeMetrics(releases: Release[]): Metrics {
   let upcoming = 0;
+  let past = 0;
   let ready = 0;
   let attention = 0;
+  let overdue = 0;
+  let missingDeliverables = 0;
   let released = 0;
+  const byStatus: Record<ReleaseStatus, number> = {
+    "in-production": 0,
+    "in-review": 0,
+    ready: 0,
+    scheduled: 0,
+    released: 0,
+  };
+
   for (const r of releases) {
-    // Same date-based predicate as the Upcoming tab, so the metric and the
-    // tab can never disagree.
+    byStatus[r.status] += 1;
+    // Same date-based predicates as the Upcoming/Past tabs so counts always agree.
     if (isFutureDated(r)) upcoming += 1;
+    else past += 1;
+
     if (r.status === "released") {
       released += 1;
       continue;
     }
     if (r.status === "ready") ready += 1;
+    if (isOverdue(r)) overdue += 1;
     if (needsAttention(r)) attention += 1;
+    missingDeliverables += missingChecklistItems(r.checklist).length;
   }
-  return { upcoming, ready, attention, released };
+
+  return {
+    total: releases.length,
+    upcoming,
+    past,
+    ready,
+    attention,
+    overdue,
+    missingDeliverables,
+    released,
+    byStatus,
+  };
 }
 
 export function makeId(): string {

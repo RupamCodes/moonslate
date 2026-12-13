@@ -1,20 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1e182d"/>
-      <stop offset="100%" stop-color="#120e1f"/>
+    <linearGradient id="st1-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1122"/>
+      <stop offset="60%" stop-color="#181B33"/>
+      <stop offset="100%" stop-color="#0B0C16"/>
     </linearGradient>
-    <radialGradient id="spot" cx="0.3" cy="0.2" r="0.4">
-      <stop offset="0%" stop-color="#8a8fb0"/>
-      <stop offset="100%" stop-color="rgba(138,143,176,0)"/>
+    <radialGradient id="st1-orb" cx="0.68" cy="0.28" r="0.42">
+      <stop offset="0%" stop-color="#9CA9E6" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#606DA8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0E1122" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="st1-ridge1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#272D4F"/>
+      <stop offset="50%" stop-color="#3E4778"/>
+      <stop offset="100%" stop-color="#212642"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="400" cy="300" r="140" fill="url(#spot)" opacity="0.4"/>
-  <path d="M600 620 L600 280" stroke="#8a8fb0" stroke-width="5" stroke-linecap="round"/>
-  <path d="M600 280 L580 280 L580 500 L620 500 L620 280 L600 280 Z" fill="#8a8fb0" fill-opacity="0.9"/>
-  <rect x="590" y="320" width="20" height="80" fill="#8a8fb0"/>
-  <circle cx="600" cy="420" r="30" fill="#a3afd9"/>
-  <path d="M570 400 L630 400" stroke="#a3afd9" stroke-width="3"/>
-  <path d="M570 445 L630 445" stroke="#a3afd9" stroke-width="3"/>
+
+  <!-- Terraform: Topographic planetary ridges & musical elevation contours -->
+  <rect width="1200" height="800" fill="url(#st1-bg)"/>
+  <circle cx="800" cy="230" r="360" fill="url(#st1-orb)"/>
+  <circle cx="800" cy="220" r="78" fill="#B5BFF2" fill-opacity="0.88"/>
+  <circle cx="775" cy="205" r="74" fill="#12152A"/>
+
+  <!-- Topographic score contour bands -->
+  <path d="M0 440C180 390 290 480 470 410C650 340 780 460 960 390C1060 350 1135 370 1200 400V800H0V440Z" fill="#181C36"/>
+  <path d="M0 440C180 390 290 480 470 410C650 340 780 460 960 390C1060 350 1135 370 1200 400" stroke="#9AA5DD" stroke-opacity="0.6" stroke-width="2"/>
+
+  <path d="M0 515C210 470 350 560 560 485C760 415 880 545 1200 475V800H0V515Z" fill="url(#st1-ridge1)"/>
+  <path d="M0 515C210 470 350 560 560 485C760 415 880 545 1200 475" stroke="#D2A774" stroke-opacity="0.72" stroke-width="2"/>
+
+  <path d="M0 595C240 555 420 650 640 570C850 495 1000 620 1200 560V800H0V595Z" fill="#121528"/>
+  <path d="M0 595C240 555 420 650 640 570C850 495 1000 620 1200 560" stroke="#8A94C8" stroke-opacity="0.55" stroke-width="1.8"/>
+
+  <path d="M0 675C280 640 460 720 710 660C920 610 1070 690 1200 650V800H0V675Z" fill="#0B0D1A"/>
+  <path d="M0 675C280 640 460 720 710 660C920 610 1070 690 1200 650" stroke="#D2A774" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Subtle stave lines across upper atmosphere -->
+  <g stroke="#8A94C8" stroke-opacity="0.16" stroke-width="1">
+    <line x1="80" y1="180" x2="540" y2="180"/>
+    <line x1="80" y1="202" x2="540" y2="202"/>
+    <line x1="80" y1="224" x2="540" y2="224"/>
+    <line x1="80" y1="246" x2="540" y2="246"/>
+    <line x1="80" y1="268" x2="540" y2="268"/>
+  </g>
 </svg>

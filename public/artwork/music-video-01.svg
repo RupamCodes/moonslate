@@ -1,21 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#180b1a"/>
-      <stop offset="100%" stop-color="#0c040e"/>
+    <linearGradient id="mv1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#190A12"/>
+      <stop offset="55%" stop-color="#29111B"/>
+      <stop offset="100%" stop-color="#0E070B"/>
     </linearGradient>
-    <radialGradient id="pulse" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0%" stop-color="#b5736a"/>
-      <stop offset="70%" stop-color="#b5736a" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="rgba(181,115,106,0)"/>
+    <radialGradient id="mv1-bloom" cx="0.5" cy="0.46" r="0.46">
+      <stop offset="0%" stop-color="#F29487" stop-opacity="0.72"/>
+      <stop offset="42%" stop-color="#B5736A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#190A12" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="mv1-petal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6B2A6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8A3E43" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="mv1-scan" width="1200" height="10" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="1200" y2="0" stroke="#F6B2A6" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="400" r="140" fill="url(#pulse)" opacity="0.4"/>
-  <path d="M600 620 L600 380" stroke="#b5736a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M570 400 L630 400" stroke="#b5736a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M540 430 L660 430" stroke="#b5736a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M600 610 C570 610 550 580 550 550 C550 520 570 490 600 490 C630 490 650 520 650 550 C650 580 630 610 600 610 Z" fill="#b5736a" fill-opacity="0.9"/>
-  <circle cx="600" cy="560" r="22" fill="#cc998c"/>
-  <path d="M590 510 L610 510" stroke="#cc998c" stroke-width="2"/>
+
+  <!-- Static Bloom: Botanical prism petals & analog CRT interference -->
+  <rect width="1200" height="800" fill="url(#mv1-bg)"/>
+  <circle cx="600" cy="390" r="380" fill="url(#mv1-bloom)"/>
+
+  <!-- Diagonal stage prism beams -->
+  <polygon points="180,0 380,0 820,800 540,800" fill="#D47B73" fill-opacity="0.08"/>
+  <polygon points="680,0 860,0 440,800 260,800" fill="#F29E90" fill-opacity="0.06"/>
+
+  <!-- Geometric layered bloom petals -->
+  <g transform="translate(600 400)">
+    <ellipse cx="0" cy="-115" rx="54" ry="145" fill="url(#mv1-petal)" opacity="0.88"/>
+    <ellipse cx="0" cy="-115" rx="54" ry="145" transform="rotate(60)" fill="url(#mv1-petal)" opacity="0.82"/>
+    <ellipse cx="0" cy="-115" rx="54" ry="145" transform="rotate(120)" fill="url(#mv1-petal)" opacity="0.76"/>
+    <ellipse cx="0" cy="-115" rx="54" ry="145" transform="rotate(180)" fill="url(#mv1-petal)" opacity="0.82"/>
+    <ellipse cx="0" cy="-115" rx="54" ry="145" transform="rotate(240)" fill="url(#mv1-petal)" opacity="0.76"/>
+    <ellipse cx="0" cy="-115" rx="54" ry="145" transform="rotate(300)" fill="url(#mv1-petal)" opacity="0.85"/>
+    <circle cx="0" cy="0" r="68" fill="#180A10" stroke="#F6B2A6" stroke-width="2"/>
+    <circle cx="0" cy="0" r="24" fill="#FFD3C7"/>
+  </g>
+
+  <!-- Horizontal signal glitch bars -->
+  <rect x="120" y="290" width="960" height="3" fill="#FFD1C6" fill-opacity="0.22"/>
+  <rect x="280" y="476" width="640" height="2" fill="#FFD1C6" fill-opacity="0.28"/>
+  <rect width="1200" height="800" fill="url(#mv1-scan)"/>
 </svg>

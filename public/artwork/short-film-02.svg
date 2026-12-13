@@ -1,17 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#181408"/>
-      <stop offset="100%" stop-color="#0f0b05"/>
+    <linearGradient id="sf2-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#120E08"/>
+      <stop offset="55%" stop-color="#1B140A"/>
+      <stop offset="100%" stop-color="#090806"/>
     </linearGradient>
-    <radialGradient id="spot" cx="0.5" cy="0.5" r="0.7">
-      <stop offset="0%" stop-color="#d6a34d"/>
-      <stop offset="100%" stop-color="rgba(214,163,77,0)"/>
+    <radialGradient id="sf2-beacon" cx="0.5" cy="0.46" r="0.48">
+      <stop offset="0%" stop-color="#F5C66E" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#D6A34D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#120E08" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="sf2-monolith" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#272116"/>
+      <stop offset="100%" stop-color="#0E0B07"/>
+    </linearGradient>
+    <pattern id="sf2-scan" width="1200" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="1200" y2="0" stroke="#F5D38E" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
   </defs>
-  <rect width="1200" height="800" fill="url(#bg)"/>
-  <circle cx="600" cy="400" r="180" fill="url(#spot)" opacity="0.15"/>
-  <path d="M600 620 L480 540 L440 460 L560 420 L520 340 L640 320 L600 240 L560 320 L440 340 L480 420 Z" fill="#d6a34d" fill-opacity="0.8"/>
-  <rect x="590" y="245" width="20" height="25" fill="#d6a34d"/>
-  <circle cx="600" cy="260" r="28" fill="#e0c085"/>
+
+  <!-- After the Signal: First contact through radio interference -->
+  <rect width="1200" height="800" fill="url(#sf2-bg)"/>
+  <rect width="1200" height="800" fill="url(#sf2-beacon)"/>
+
+  <!-- Concentric harmonic radio interference arcs -->
+  <g stroke="#D6A34D" stroke-linecap="round">
+    <circle cx="600" cy="390" r="110" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="600" cy="390" r="175" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="18 10"/>
+    <circle cx="600" cy="390" r="248" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="42 16"/>
+    <circle cx="600" cy="390" r="326" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="8 14"/>
+    <circle cx="600" cy="390" r="410" stroke-opacity="0.14" stroke-width="1"/>
+  </g>
+
+  <!-- Split signal monolith -->
+  <path d="M532 135H588V665H532V135Z" fill="url(#sf2-monolith)" stroke="#D6A34D" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M612 135H668V665H612V135Z" fill="url(#sf2-monolith)" stroke="#D6A34D" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Glowing gap between monolith halves -->
+  <rect x="596" y="135" width="8" height="530" fill="#F4C976" fill-opacity="0.9"/>
+  <rect x="590" y="340" width="20" height="96" fill="#FFF0C7" fill-opacity="0.65"/>
+
+  <!-- Interference waveform spikes across horizontal axis -->
+  <path d="M80 390H340L365 362L385 418L405 335L428 446L448 370L470 404H532" stroke="#F3CA7A" stroke-opacity="0.78" stroke-width="2"/>
+  <path d="M668 390H726L744 352L768 438L792 318L816 458L838 368L858 402H1120" stroke="#F3CA7A" stroke-opacity="0.78" stroke-width="2"/>
+
+  <!-- Horizon plane & CRT scanlines -->
+  <line x1="0" y1="665" x2="1200" y2="665" stroke="#D6A34D" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect width="1200" height="800" fill="url(#sf2-scan)"/>
 </svg>
