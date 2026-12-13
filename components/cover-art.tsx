@@ -69,6 +69,7 @@ export function CoverArt({ seed, type, title, className, style }: CoverArtProps)
   const artworkPaths = TYPE_ARTWORK[type];
   const src = SEED_TO_ARTWORK[seed] ?? artworkPaths[Math.abs(seed) % artworkPaths.length];
 
+  // Using <img> for static SVGs (no Image component needed)
   return (
     <img
       src={src}
