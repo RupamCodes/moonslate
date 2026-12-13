@@ -84,14 +84,14 @@ export function ReleaseDrawer({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="rise absolute inset-0 overflow-hidden bg-ink sm:inset-y-0 sm:right-0 sm:top-0 sm:w-[560px] sm:rounded-l-lg sm:border-l sm:border-hairline-strong sm:bg-surface sm:shadow-[-24px_0_48px_-24px_rgba(0,0,0,0.6)]"
+        className="rise absolute inset-0 overflow-hidden bg-ink sm:inset-y-0 sm:right-0 sm:top-0 sm:w-[560px] sm:rounded-l-lg sm:border-l sm:border-hairline-strong sm:bg-surface sm:shadow-[-24px_0_48px_-24px_rgba(0,0,0,0.6)] outline-none focus:outline-none focus-visible:outline-none"
       >
         <div className="flex h-full flex-col">
           {/* Header */}
           <div className="hairline-b flex items-center justify-between px-5 py-4 sm:px-6">
             <div className="flex items-center gap-3">
               <StatusPill status={release.status} size="sm" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">
+              <span className="text-[13px] font-medium uppercase tracking-[0.12em] text-paper-dim">
                 Release
               </span>
             </div>
@@ -100,7 +100,7 @@ export function ReleaseDrawer({
 
           {/* Body */}
           <div className="flex-1 overflow-y-auto overscroll-contain">
-            <div className="relative aspect-[16/9] w-full sm:aspect-[21/9]">
+            <div className="relative aspect-[16/7] w-full sm:aspect-[21/9]">
               <CoverArt
                 seed={release.seed}
                 type={release.type}

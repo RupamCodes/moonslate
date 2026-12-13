@@ -24,11 +24,11 @@ export function Metrics({ metrics }: { metrics: Metrics }) {
       {ITEMS.map(({ key, label, icon: Icon, color }) => (
         <div
           key={key}
-          className="flex flex-col gap-3 bg-surface px-4 py-4 sm:px-5"
+          className="flex flex-col gap-2.5 bg-surface px-4 py-3 sm:gap-3 sm:px-5 sm:py-4"
         >
           <div className="flex items-center gap-2">
             <span
-              className="flex size-7 items-center justify-center rounded-md"
+              className="flex size-6 items-center justify-center rounded-md sm:size-7"
               style={{
                 background: `color-mix(in srgb, ${color} 14%, transparent)`,
                 color,
@@ -38,7 +38,7 @@ export function Metrics({ metrics }: { metrics: Metrics }) {
             </span>
             <span className="text-[11px] text-muted">{label}</span>
           </div>
-          <div className="mono text-[30px] font-semibold leading-none tabular text-paper">
+          <div className="mono text-[24px] font-semibold leading-none tabular text-paper sm:text-[30px]">
             {metrics[key]}
           </div>
         </div>

@@ -17,7 +17,7 @@ import {
   hasFilters,
   type Filters,
 } from "@/components/filter-bar";
-import { ReleaseRow, ReleaseRowMobile } from "@/components/release-row";
+import { ReleaseRow, ReleaseListHeader } from "@/components/release-row";
 import { EmptyState } from "@/components/empty-state";
 import { ReleaseDrawer } from "@/components/release-drawer";
 import { ReleaseDialog } from "@/components/release-dialog";
@@ -28,18 +28,6 @@ const NO_FILTERS: Filters = {
   types: [],
   statuses: [],
 };
-
-function useIsMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    const apply = () => setIsMobile(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
-  return isMobile;
-}
 
 function applyFilters(releases: Release[], f: Filters): Release[] {
   const q = f.query.trim().toLowerCase();
@@ -67,7 +55,6 @@ export default function Dashboard() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dialog, setDialog] = useState<"add" | "edit" | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
-  const isMobile = useIsMobile();
   const [mounted, setMounted] = useState(false);
 
   // Data reads (localStorage + new Date()) differ between the static
@@ -222,24 +209,19 @@ export default function Dashboard() {
               />
             )
           ) : (
-            <ul className="flex flex-col gap-1">
-              {visible.map((r) =>
-                isMobile ? (
-                  <ReleaseRowMobile
-                    key={r.id}
-                    release={r}
-                    onOpen={(id) => setSelectedId(id)}
-                  />
-                ) : (
+            <>
+              <ReleaseListHeader />
+              <ul className="flex flex-col gap-1">
+                {visible.map((r) => (
                   <ReleaseRow
                     key={r.id}
                     release={r}
                     onOpen={(id) => setSelectedId(id)}
                     onEdit={openEdit}
                   />
-                ),
-              )}
-            </ul>
+                ))}
+              </ul>
+            </>
           )}
         </section>
         </>
