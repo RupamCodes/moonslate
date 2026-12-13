@@ -18,10 +18,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DI Suite — Mastering Release Console",
+  title: "MOONSLATE — Studio Release Tracker",
   description:
-    "DI Suite is a professional creative production console for release management. Track your creative pipeline from development through delivery.",
-  applicationName: "DI Suite",
+    "MOONSLATE is the release-management dashboard for a fictional AI film and music studio. From production to premiere.",
+  applicationName: "MOONSLATE",
   robots: { index: false, follow: false },
 };
 
