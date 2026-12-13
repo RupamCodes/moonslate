@@ -31,9 +31,20 @@ const NO_FILTERS: Filters = {
 
 function applyFilters(releases: Release[], f: Filters): Release[] {
   const q = f.query.trim().toLowerCase();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
   return releases.filter((r) => {
-    if (f.view === "upcoming" && r.status === "released") return false;
-    if (f.view === "past" && r.status !== "released") return false;
+    const rDate = new Date(r.date);
+    rDate.setHours(0, 0, 0, 0);
+    const isPastDate = rDate < today;
+    const isFutureDate = rDate >= today;
+
+    // View filter: date-based classification
+    // Upcoming: future releases (regardless of status)
+    // Past: past releases (regardless of status)
+    if (f.view === "upcoming" && isPastDate) return false;
+    if (f.view === "past" && isFutureDate) return false;
     if (f.types.length > 0 && !f.types.includes(r.type)) return false;
     if (f.statuses.length > 0 && !f.statuses.includes(r.status)) return false;
     if (q && !r.title.toLowerCase().includes(q)) return false;
